@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mis Citas — CogniCare AI</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="top-bar">
+      <div class="container">
+        <div class="top-left">
+          <span><i class="fa-solid fa-location-dot"></i> Sevilla, España</span>
+          <span><i class="fa-solid fa-phone"></i> +34 955 12 34 56</span>
+        </div>
+        <div class="top-right">
+          <a href="index.html" class="btn-small"><i class="fa-solid fa-house"></i> Inicio</a>
+        </div>
+      </div>
+    </div>
+    <div class="main-bar">
+      <div class="container">
+        <div class="logo">
+          <a href="index.html">
+            <span class="logo-text">Cogni<span style="color:#20c997">Care</span> AI</span>
+          </a>
+        </div>
+        <div class="nav-cta">
+          <a href="index.html" class="btn btn-outline btn-sm" style="margin-right:1rem"><i class="fa-solid fa-arrow-left"></i> Volver al inicio</a>
+        </div>
+        <div class="nav-actions">
+          <span style="color:var(--text-muted);font-size:0.9rem; margin-right:1rem">Hola, <b id="user-name">Paciente</b></span>
+          <a href="index.html" class="btn btn-outline btn-sm" id="btn-logout">Cerrar sesión</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <section class="dashboard">
+    <div class="container">
+      <div class="welcome-section">
+        <h1>Agenda tu próxima cita</h1>
+        <p>Selecciona la especialidad, el médico y el horario disponible que mejor se adapte a ti.</p>
+      </div>
+
+      <div class="stats-grid-dash">
+        <div class="stat-card">
+          <div class="stat-icon">📅</div>
+          <div class="stat-content">
+            <h3 id="stat-citas">—</h3>
+            <p>Citas totales</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">✅</div>
+          <div class="stat-content">
+            <h3 id="stat-confirmadas">—</h3>
+            <p>Confirmadas</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">⏳</div>
+          <div class="stat-content">
+            <h3 id="stat-pendientes">—</h3>
+            <p>Pendientes</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="cita-section">
+        <div class="section-header">
+          <div>
+            <h2>1. Elige una especialidad</h2>
+            <p style="color:var(--text-muted);font-size:0.9rem;margin-top:0.25rem">¿Qué tipo de consulta necesitas?</p>
+          </div>
+        </div>
+        <div id="especialidades-list" class="cita-grid"></div>
+      </div>
+
+      <div id="medicos-seccion" class="cita-section" style="display:none">
+        <div class="section-header">
+          <div>
+            <h2>2. Elige un médico</h2>
+            <p style="color:var(--text-muted);font-size:0.9rem;margin-top:0.25rem">Profesionales disponibles en esta especialidad</p>
+          </div>
+        </div>
+        <div id="medicos-list" class="medicos-grid"></div>
+      </div>
+
+      <div id="cita-form-seccion" class="cita-form-card" style="display:none">
+        <h3>3. Reserva tu cita</h3>
+        <div class="alert alert-error" id="alert-cita"></div>
+        <form id="form-cita" novalidate>
+          <input type="hidden" name="medico-id" id="medico-id" />
+          <input type="hidden" name="medico-nombre" id="medico-nombre" />
+          
+          <div class="cita-grid-inputs">
+            <div class="form-group">
+              <label>Médico seleccionado</label>
+              <input type="text" readonly style="background:#f8fafc" id="medico-nombre-display" />
+            </div>
+            <div class="form-group">
+              <label>Fecha de la cita</label>
+              <input type="date" name="fecha-cita" id="fecha-cita" required />
+            </div>
+          </div>
+
+          <div class="horarios-title">Horarios disponibles</div>
+          <div id="horarios-list" class="horarios-grid"></div>
+          <p id="horario-vacio" style="color:var(--text-muted);font-size:0.9rem;display:none;text-align:center;padding:1rem">No hay horarios disponibles para esta fecha. Elige otro día.</p>
+
+          <input type="hidden" name="hora-cita" id="hora-cita" />
+          <div class="form-group" style="grid-column:1/-1">
+            <label>Motivo de la consulta (opcional)</label>
+            <input type="text" name="motivo" placeholder="Ej: Revisión general, control de presión..." />
+          </div>
+          <button type="submit" class="btn btn-success" style="width:100%;padding:1.1rem">Generar cita médica</button>
+        </form>
+      </div>
+
+      <div class="historial-section card">
+        <div class="section-header">
+          <h2>Tu historial de citas</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Fecha</th>
+                <th>Hora</th>
+                <th>Médico</th>
+                <th>Especialidad</th>
+                <th>Motivo</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
+            <tbody id="historial-body">
+              <tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:2rem">Cargando citas...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
