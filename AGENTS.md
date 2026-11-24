@@ -1,70 +1,64 @@
 # AGENTS.md — CogniCare AI
 
-Proyecto educativo: aplicación web de citas médicas con IA. Tres servicios via Docker Compose, sin build de frontend ni tests.
+Proyecto educativo de citas médicas. Tres servicios por Docker Compose (PostgreSQL, Express, Nginx). Sin build de frontend, sin tests, sin lint, sin typecheck, sin CI.
 
-## Comandos clave
-
-Desde la raíz del proyecto (`/home/alumnadotarde/Descargas/cognicare_proyecto`):
+## Comandos (desde la raíz del proyecto)
 
 ```bash
-docker compose up -d --build      # Levantar todo (db + backend + frontend)
-docker compose down -v            # Parar y borrar volúmenes de BD (necesario si cambia el SQL)
-docker compose logs -f backend    # Ver logs del backend
-docker compose ps                 # Verificar estado de contenedores
+docker compose up -d --build      # levantar todo; obligatorio tras editar backend_ejemplo/ o su Dockerfile
+docker compose down -v            # parar Y borrar la BD: obligatorio tras editar base_datos_cognicare.sql
+docker compose logs -f backend
+docker compose ps
+curl http://localhost:3000/api/especialidades
 ```
 
-No se necesita root para Docker. Si no hay Docker instalado, pedírselo al profesor/admin del aula (eso sí requiere root, una sola vez).
+- Docker no requiere root aquí. Hay `node` v22 en PATH pero **no hay `npm`**: no intentes `npm install` ni `npm start` en local; las dependencias se instalan dentro del contenedor (`backend_ejemplo/Dockerfile`).
+- `backend_ejemplo/.env.example` **sí existe**, pero no hay `npm` en PATH: el flujo local del README (`cp .env.example .env`, `npm install`) no es usable aquí. En Docker los valores de entorno los inyecta `docker-compose.yml`.
 
-## Servicios y puertos
+## Arquitectura y entradas reales
 
-| Servicio | Puerto | Descripción |
-|----------|--------|-------------|
-| db       | 5432   | PostgreSQL 15, inicializa tablas desde `base_datos_cognicare.sql` |
-| backend  | 3000   | Node.js + Express, entrypoint `backend_ejemplo/server.js` |
-| frontend | 80     | Nginx sirviendo archivos estáticos de `frontend/` (sin build) |
+- `backend_ejemplo/server.js` es la única fuente de verdad del API: rutas, validaciones y conexión `pg` están en ese único archivo (sin controladores ni router separados). Dependencias en `backend_ejemplo/package.json`.
+- `docker-compose.yml`: el backend hace `build: ./backend_ejemplo` y **no monta el código como volumen** → cualquier cambio en el backend exige `up -d --build` (un `restart` no lo aplica). El frontend sí es bind mount de `./frontend` en modo `:ro` → los cambios estáticos se ven al recargar, sin reconstruir.
+- `db` (5432) tiene healthcheck y el backend espera `service_healthy`. `frontend` (80) sirve `frontend/` con Nginx. Web: `http://localhost`; API: `http://localhost:3000/api`.
 
-URLs principales:
-- Web: `http://localhost`
-- API: `http://localhost:3000/api`
+## API (comportamiento real, verificado en server.js)
 
-## Backend (entrada real)
-
-`backend_ejemplo/server.js` — única fuente de verdad del API.
-
-Scripts:
-- `npm start` — producción
-- `npm run dev` — con nodemon
-
-Rutas importantes:
-- `POST /api/registro` — campos obligatorios: `nombre_completo`, `correo`, `contrasena`, `telefono`, `tipo_documento`, `numero_documento`. Devuelve `campos_faltantes` si falta alguno.
-- `POST /api/login` — `correo` + `contrasena`. Token de sesión es `demo-token` (no hay JWT real).
-- `POST /api/citas` — requiere `Authorization: Bearer <token>` (middleware `requireAuth` acepta cualquier token no vacío o `demo-token`).
-- `GET /api/usuarios/:id/citas` — mismo middleware de auth.
-
-## Base de datos
-
-Esquema: `base_datos_cognicare.sql`. Se monta automáticamente en Postgres vía volumen en `docker-compose.yml` (línea 13). Si modificas el SQL, debes hacer `docker compose down -v` antes de volver a levantar, o los cambios no se aplican.
-
-Contraseñas se guardan como texto plano (ejemplo educativo, no usar bcrypt).
+- `POST /api/registro`: obligatorios `nombre_completo`, `correo`, `contrasena`, `fecha_nacimiento`; `telefono` es opcional. Si falta algo → `400 { error: 'Faltan campos obligatorios' }`; correo repetido → `409`. La contraseña se guarda como texto plano en `contrasena_hash`.
+- `POST /api/login`: `correo` + `contrasena` → `{ mensaje, usuario }`, **sin token**. El frontend inventa `demo-token` y lo guarda en localStorage (`app.js`).
+- `POST /api/citas` y `GET /api/usuarios/:id/citas`: exigen `Authorization: Bearer <algo>`; `requireAuth` acepta cualquier token no vacío (no hay JWT real).
+- `GET /api/especialidades` y `GET /api/medicos` (filtro opcional `?id_especialidad=`) son públicas.
 
 ## Frontend
 
-Archivos estáticos en `frontend/`. Sin npm, sin build, sin framework de JS.
+- `frontend/` contiene 5 HTML (`index`, `registro`, `login`, `citas`, `cita-confirmada`), `app.js`, `style.css` y `assets/`. No hay framework ni bundler.
+- `const API_BASE = 'http://localhost:3000/api'` está hardcodeado al inicio de `frontend/app.js`. Si cambias el puerto del backend en Docker, cámbialo también aquí.
+- **Cache busting**: los cinco HTML cargan `style.css?v=6` y `app.js?v=3`. Tras editar JS/CSS, sube el número en **todos los HTML** o el navegador servirá la versión antigua; verifica con Ctrl+Shift+R o incógnito.
+- Sesión en localStorage: `cognicare_token`, `cognicare_user` y `cognicare_cita_confirmada`. La página de confirmación solo lee esa última clave y redirige a `citas.html` si no existe. `citas.html` exige sesión únicamente en el cliente (`requireAuth()` en app.js), no en el servidor.
+- El formulario de contacto de `index.html` es decorativo: no tiene endpoint ni handler.
 
-- `API_BASE = 'http://localhost:3000/api'` está hardcodeado en `frontend/app.js` (línea 7). Si el backend corre en otro puerto, editar ahí.
-- No hay tests, no hay lint, no hay typecheck.
+## Base de datos
 
-## Gotchas que un agente probablemente perdería
+- `base_datos_cognicare.sql` se monta en `/docker-entrypoint-initdb.d/01-init.sql` y solo se ejecuta cuando el volumen `cognicare_data` está vacío → tras cambiar el SQL, `docker compose down -v` antes de levantar.
+- Tablas: `especialidades`, `medicos`, `usuarios`, `disponibilidad`, `citas`, `historial_citas`, `notificaciones`. La semilla crea 6 especialidades y 6 médicos.
+- Las contraseñas se guardan en texto plano (ejemplo educativo).
 
-1. **No editar `docker-compose.yml` para cambiar puertos sin coordinar con `API_BASE` en `app.js`.**
-2. **Cambiar el SQL requiere `down -v`** — el volumen `cognicare_data` persiste datos entre reinicios.
-3. **El middleware de auth (`requireAuth`) acepta cualquier token no vacío** — no es producción, es ejemplo educativo.
-4. **`npm install` solo hace falta en `backend_ejemplo/` si corres el backend fuera de Docker.** Dentro de Docker ya se instala via `Dockerfile`.
-5. **No hay `package.json` en la raíz** ni scripts globales. Todo está en `backend_ejemplo/`.
+## Herramientas OpenCode del repositorio
 
-## Archivos de referencia
+- `opencode.json` registra dos MCP locales escritos en `mcp-servers/` con Python estándar: `cognicare-db` (solo lectura sobre la BD vía `docker compose exec ... psql`) y `cognicare-files` (archivos del proyecto con rutas restringidas). Usan `PYTHONDONTWRITEBYTECODE=1` para no generar `__pycache__`.
+- `.opencode/skills/` contiene dos Skills propias: `cognicare-verificacion` (comprobar contenedores/API/configuración) y `cognicare-registro-login` (diagnosticar registro, login y caché). OpenCode las descubre solas; se cargan con la herramienta `skill`.
+- `.opencode/plugins/` tiene dos plugins locales que se cargan solos: `cognicare_estado_stack` (estado de contenedores + respuesta de la API) y `cognicare_verificar_config` (comprueba `API_BASE` contra el puerto de Docker y lista las rutas). Verificar con `opencode mcp list` y `opencode plugin list`.
+- Tras cambiar el comando o el entorno de un MCP en `opencode.json`, `opencode mcp list` puede seguir mostrando el error anterior hasta ejecutar `opencode service restart` (ocurrió con un `tools/list` inválido).
+- `engram` es un MCP **global** de memoria persistente, opcional y ajeno a la tarea: binario en `~/.local/bin/engram`, BD en `~/.engram/engram.db`. Si aparece `failed`, reinstala el release verificado y ejecuta `opencode service restart`.
 
-- `LEVANTAR_DOCKER.md` — guía paso a paso para estudiantes (sin root).
-- `PROPUESTA_COGNICARE_CITAS.md` — documento del proyecto (requerimientos de tarea.pdf).
-- `HERRAMIENTAS_IA.md` — Skills, MCPs, Provider y Plugins requeridos.
-- `arquitectura_sistema.md` — diagrama de capas.
+## Verificación rápida
+
+No hay tests ni lint. Comprueba a mano con `docker compose ps`, `curl -s http://localhost:3000/api/especialidades` y un `POST /api/registro` de prueba. Para revisar la consistencia de puertos/rutas usa `cognicare_verificar_config`.
+
+## Referencias
+
+- `LEVANTAR_DOCKER.md` — guía paso a paso para estudiantes.
+- `HERRAMIENTAS_IA.md` — justificación de Skills/MCPs/Provider/Plugins que exige la tarea.
+- `INFORME_GOOGLE_DOCS.md` — informe completo de la rúbrica (apartados 3 y 4), listo para copiar en Google Docs.
+- `INFORME_GOOGLE_DOCS.docx` — versión Word generada con `pandoc` desde el MD; se abre directamente con Google Docs en Drive. Tras editar el MD, regenerar con `pandoc INFORME_GOOGLE_DOCS.md -t docx -o INFORME_GOOGLE_DOCS.docx`.
+- `PROVEEDOR_IA.md` — ficha visible de los Providers usados: `opencode` (Big Pickle, Nemotron 3.5 Super VL Free) y `openrouter` (ERNIE-5.5-Flash-Preview free).
+- `PROPUESTA_COGNICARE_CITAS.md`, `arquitectura_sistema.md`, `tarea.pdf` — contexto del proyecto.

@@ -44,9 +44,8 @@ CREATE TABLE usuarios (
     contrasena_hash VARCHAR(255) NOT NULL,
     telefono VARCHAR(20),
     fecha_nacimiento DATE,
-    genero VARCHAR(20),
     tipo_documento VARCHAR(20),
-    numero_documento VARCHAR(50) UNIQUE,
+    numero_documento VARCHAR(50),
     activo BOOLEAN DEFAULT TRUE,
     fecha_registro TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     fecha_actualizacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP

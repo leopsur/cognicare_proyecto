@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Registro — CogniCare AI</title>
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=6" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 </head>
 <body>
@@ -35,11 +35,12 @@
   <section class="auth-page">
     <div class="auth-card card">
       <div class="card-header">
+        <div class="auth-icon"><i class="fa-solid fa-user-plus"></i></div>
         <h2>Crear cuenta</h2>
         <p>Regístrate como paciente para gestionar tus citas médicas</p>
       </div>
       <div class="alert alert-error" id="alert-registro"></div>
-      <form id="form-registro" novalidate>
+      <form id="form-registro">
         <div class="form-group">
           <label><i class="fa-solid fa-user"></i> Nombre completo</label>
           <input type="text" name="nombre_completo" placeholder="Juan Pérez" required />
@@ -49,21 +50,12 @@
           <input type="email" name="correo" placeholder="juan@email.com" required />
         </div>
         <div class="form-group">
+          <label><i class="fa-solid fa-cake-candles"></i> Fecha de nacimiento</label>
+          <input type="date" name="fecha_nacimiento" required />
+        </div>
+        <div class="form-group">
           <label><i class="fa-solid fa-phone"></i> Teléfono</label>
           <input type="tel" name="telefono" placeholder="+34 600 00 00 00" />
-        </div>
-        <div class="form-group">
-          <label><i class="fa-solid fa-id-card"></i> Tipo de documento</label>
-          <select name="tipo_documento" required>
-            <option value="">Selecciona tipo...</option>
-            <option value="DNI">DNI</option>
-            <option value="NIE">NIE</option>
-            <option value="Pasaporte">Pasaporte</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label><i class="fa-solid fa-hashtag"></i> Número de documento</label>
-          <input type="text" name="numero_documento" placeholder="12345678A" required />
         </div>
         <div class="form-group">
           <label><i class="fa-solid fa-lock"></i> Contraseña</label>
@@ -76,6 +68,7 @@
       </div>
     </div>
   </section>
-  <script src="app.js"></script>
+  <div id="toast"></div>
+  <script src="app.js?v=3"></script>
 </body>
 </html>

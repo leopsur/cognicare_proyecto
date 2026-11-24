@@ -39,30 +39,18 @@ pool.connect()
 // 1. Registro de paciente
 app.post('/api/registro', async (req, res) => {
   try {
-    console.log('📥 Datos recibidos en registro:', req.body);
-    const { nombre_completo, correo, contrasena, telefono, tipo_documento, numero_documento } = req.body;
+    const { nombre_completo, correo, contrasena, telefono, fecha_nacimiento } = req.body;
 
-    // Validación básica - decir exactamente qué falta
-    const faltantes = [];
-    if (!nombre_completo) faltantes.push('nombre_completo');
-    if (!correo) faltantes.push('correo');
-    if (!contrasena) faltantes.push('contrasena');
-    if (!tipo_documento) faltantes.push('tipo_documento');
-    if (!numero_documento) faltantes.push('numero_documento');
-
-    if (faltantes.length > 0) {
-      return res.status(400).json({ 
-        error: 'Faltan campos obligatorios',
-        campos_faltantes: faltantes
-      });
+    // Validación: nombre, correo, contraseña y fecha de nacimiento obligatorios
+    if (!nombre_completo || !correo || !contrasena || !fecha_nacimiento) {
+      return res.status(400).json({ error: 'Faltan campos obligatorios' });
     }
 
-    // Nota: en producción, hashea la contraseña con bcrypt antes de guardar
     const result = await pool.query(
-      `INSERT INTO usuarios (nombre_completo, correo, contrasena_hash, telefono, tipo_documento, numero_documento)
-       VALUES ($1, $2, $3, $4, $5, $6)
-       RETURNING id_usuario, nombre_completo, correo, tipo_documento, numero_documento`,
-      [nombre_completo, correo, contrasena, telefono, tipo_documento, numero_documento]
+      `INSERT INTO usuarios (nombre_completo, correo, contrasena_hash, telefono, fecha_nacimiento)
+       VALUES ($1, $2, $3, $4, $5)
+       RETURNING id_usuario, nombre_completo, correo, telefono, fecha_nacimiento`,
+      [nombre_completo, correo, contrasena, telefono || null, fecha_nacimiento]
     );
 
     res.status(201).json({
@@ -71,8 +59,8 @@ app.post('/api/registro', async (req, res) => {
     });
   } catch (err) {
     console.error(err);
-    if (err.code === '23505') { // unique_violation
-      return res.status(409).json({ error: 'El correo o número de documento ya está registrado' });
+    if (err.code === '23505') {
+      return res.status(409).json({ error: 'El correo ya está registrado' });
     }
     res.status(500).json({ error: 'Error interno del servidor' });
   }

@@ -274,14 +274,36 @@ body {
   animation: fadeInUp 0.8s ease 0.2s both;
   display: flex;
   justify-content: center;
+  position: relative;
 }
 
 .hero-image img {
+  position: relative;
+  z-index: 1;
   width: 100%;
-  max-width: 450px;
+  max-width: 440px;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 24px;
+  box-shadow: 0 28px 60px -20px rgba(0, 0, 0, 0.55);
+  background: #fff;
+  padding: 10px;
+  border: 6px solid #ffffff;
+  transition: transform var(--transition);
+}
+
+.hero-image img:hover {
+  transform: scale(1.02);
+}
+
+/* -------- Tarjeta base -------- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: var(--radius);
-  box-shadow: var(--shadow-lg);
-  border: 1px solid rgba(255,255,255,0.2);
+  padding: 2.5rem;
+  box-shadow: var(--shadow);
 }
 
 /* -------- Contenedor genérico -------- */
@@ -335,9 +357,23 @@ body {
 }
 
 .servicio-icon {
-  font-size: 2.5rem;
-  margin-bottom: 1.25rem;
-  display: block;
+  width: 66px;
+  height: 66px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  margin-bottom: 1.35rem;
+  background: linear-gradient(135deg, var(--accent-light) 0%, #d3f4e7 100%);
+  color: var(--accent);
+  box-shadow: 0 8px 18px -6px rgba(32, 201, 151, 0.45);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.servicio-card:hover .servicio-icon {
+  transform: translateY(-3px) scale(1.06);
+  box-shadow: 0 12px 24px -6px rgba(32, 201, 151, 0.55);
 }
 
 .servicio-card h3 {
@@ -454,8 +490,16 @@ body {
 }
 
 .beneficio-icon {
-  font-size: 2rem;
+  width: 54px;
+  height: 54px;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.45rem;
   flex-shrink: 0;
+  background: linear-gradient(135deg, rgba(15, 76, 117, 0.08) 0%, rgba(32, 201, 151, 0.14) 100%);
+  color: var(--primary);
 }
 
 .beneficio-item h3 {
@@ -638,20 +682,65 @@ body {
   align-items: center;
   justify-content: center;
   padding: 3rem 1rem;
-  background: linear-gradient(135deg, #f0f7fa 0%, #e3f2fd 100%);
+  background:
+    radial-gradient(circle at 15% 20%, rgba(32, 201, 151, 0.10) 0%, transparent 40%),
+    radial-gradient(circle at 85% 80%, rgba(15, 76, 117, 0.10) 0%, transparent 40%),
+    linear-gradient(135deg, #f0f7fa 0%, #e3f2fd 100%);
 }
 
 .auth-card,
 .cita-card {
   width: 100%;
-  max-width: 480px;
+  max-width: 460px;
   animation: fadeInUp 0.8s ease;
+  border-radius: 24px !important;
+  padding: 2.75rem 2.5rem !important;
+  border: 1px solid rgba(255, 255, 255, 0.7) !important;
+  box-shadow: 0 24px 60px -18px rgba(15, 76, 117, 0.35), 0 0 0 1px rgba(32, 201, 151, 0.08);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Franja decorativa superior */
+.auth-card::before,
+.cita-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, var(--primary), var(--accent), var(--primary));
 }
 
 .auth-card .card-header,
 .cita-card .card-header {
   text-align: center;
   margin-bottom: 2rem;
+}
+
+.auth-icon {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 1.2rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  color: #fff;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+  box-shadow: 0 12px 28px -8px rgba(15, 76, 117, 0.55);
+  position: relative;
+}
+
+/* Anillo suave alrededor del icono */
+.auth-icon::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: 2px solid rgba(32, 201, 151, 0.18);
 }
 
 .auth-card h2,
@@ -679,24 +768,42 @@ body {
   color: var(--text-main);
 }
 
+.form-group label i {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  margin-right: 0.35rem;
+  border-radius: 8px;
+  background: var(--accent-light);
+  color: var(--accent);
+  font-size: 0.85rem;
+}
+
 .form-group input,
 .form-group select {
   width: 100%;
-  padding: 1rem 1.25rem;
-  border: 2px solid var(--border);
-  border-radius: var(--radius-sm);
+  padding: 1rem 1.3rem;
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
   font-size: 1rem;
+  color: var(--text-main);
   transition: all var(--transition);
   background: #f8fafc;
   font-family: inherit;
 }
 
+.form-group input::placeholder {
+  color: #94a3b8;
+}
+
 .form-group input:focus,
 .form-group select:focus {
   outline: none;
-  border-color: var(--primary);
+  border-color: var(--accent);
   background: #fff;
-  box-shadow: 0 0 0 4px rgba(15, 76, 117, 0.1);
+  box-shadow: 0 0 0 4px rgba(32, 201, 151, 0.12);
 }
 
 .form-group select {
@@ -1165,9 +1272,9 @@ table tbody tr:hover {
   align-items: center;
   justify-content: center;
   gap: 0.6rem;
-  padding: 0.9rem 1.8rem;
+  padding: 1rem 1.8rem;
   border: none;
-  border-radius: var(--radius);
+  border-radius: 14px;
   font-size: 0.95rem;
   font-weight: 700;
   cursor: pointer;
@@ -1238,10 +1345,17 @@ table tbody tr:hover {
   margin-bottom: 1rem;
 }
 
-.footer-logo-img {
-  width: 36px;
-  height: 36px;
-  border-radius: var(--radius-sm);
+.footer-logo-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  color: #fff;
+  background: linear-gradient(135deg, var(--accent) 0%, #15b583 100%);
+  box-shadow: 0 6px 16px -6px rgba(32, 201, 151, 0.7);
 }
 
 .footer-logo span {
@@ -1492,5 +1606,135 @@ table tbody tr:hover {
 
   .detalle-grid {
     gap: 2rem;
+  }
+}
+
+/* ==========================================================================
+   ESTILOS DE IMPRESIÓN — fondo blanco, tinta negra, imágenes conservadas
+   ========================================================================== */
+@media print {
+  /* Forzar fondo blanco en todo */
+  * {
+    background: transparent !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  html, body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  /* Hero: fondo blanco y texto oscuro */
+  .hero,
+  .hero::before {
+    background: #ffffff !important;
+    color: #000000 !important;
+    padding: 1.5rem 0 !important;
+  }
+
+  .hero h1,
+  .hero h2,
+  .hero h3,
+  .hero p,
+  .hero span,
+  .badge {
+    color: #000000 !important;
+    border-color: #000000 !important;
+  }
+
+  .badge {
+    background: #ffffff !important;
+    border: 1px solid #999999 !important;
+  }
+
+  /* La imagen del hero se mantiene con su marco blanco */
+  .hero-image img,
+  .imagen-salud {
+    background: #ffffff !important;
+    border: 2px solid #cccccc !important;
+    box-shadow: none !important;
+  }
+
+  /* Barra superior y navbar en blanco con texto oscuro */
+  .navbar,
+  .top-bar,
+  .main-bar,
+  .top-bar .container,
+  .footer {
+    background: #ffffff !important;
+    color: #000000 !important;
+    border-color: #cccccc !important;
+  }
+
+  .top-left span,
+  .top-right a,
+  .nav-menu a,
+  .footer p,
+  .footer a,
+  .footer-col h4,
+  .footer-col li a {
+    color: #000000 !important;
+  }
+
+  /* Secciones con fondo oscuro → blanco */
+  .detalle-servicio,
+  .contacto,
+  .servicios,
+  .beneficios,
+  .nosotros {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .detalle-servicio h2,
+  .detalle-servicio h3,
+  .detalle-servicio p,
+  .contacto h2,
+  .contacto p,
+  .section-header h2,
+  .section-header p,
+  .servicio-card h3,
+  .servicio-card p,
+  .beneficio-item h3,
+  .beneficio-item p {
+    color: #000000 !important;
+  }
+
+  /* Tarjetas: borde fino en lugar de sombra */
+  .card,
+  .servicio-card,
+  .beneficio-item,
+  .contacto-form {
+    border: 1px solid #cccccc !important;
+    background: #ffffff !important;
+    break-inside: avoid;
+  }
+
+  /* Ocultar elementos interactivos que no aportan en papel */
+  .hero-actions,
+  .btn,
+  .btn-small,
+  .mobile-toggle,
+  .nav-cta,
+  #toast,
+  .alert {
+    display: none !important;
+  }
+
+  /* Evitar cortes de página en medio de un bloque */
+  h1, h2, h3, h4 {
+    page-break-after: avoid;
+  }
+
+  img {
+    page-break-inside: avoid;
+    max-width: 100%;
+  }
+
+  @page {
+    margin: 1.5cm;
   }
 }

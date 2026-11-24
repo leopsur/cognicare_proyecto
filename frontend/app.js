@@ -25,6 +25,19 @@ const toast = document.getElementById('toast');
 
 /* -------- Utilidades -------- */
 function showToast(message, type = 'success') {
+  // Si no existe el elemento toast (ej. en registro/login), usar el alert como respaldo
+  if (!toast) {
+    const respaldo = document.getElementById('alert-registro')
+      || document.getElementById('alert-login')
+      || document.getElementById('alert-cita');
+    if (respaldo) {
+      respaldo.textContent = message;
+      respaldo.className = 'alert ' + (type === 'success' ? 'alert-success' : 'alert-error');
+      respaldo.style.display = 'block';
+      return;
+    }
+    return;
+  }
   toast.textContent = message;
   toast.className = type === 'success' ? 'success' : 'error';
   toast.style.display = 'block';
@@ -59,7 +72,13 @@ function requireAuth() {
 async function api(endpoint, options = {}) {
   const headers = { 'Content-Type': 'application/json', ...options.headers };
   if (token) headers.Authorization = `Bearer ${token}`;
-  const res = await fetch(`${API_BASE}${endpoint}`, { ...options, headers });
+  let res;
+  try {
+    res = await fetch(`${API_BASE}${endpoint}`, { ...options, headers });
+  } catch (networkErr) {
+    // Error de red: backend caído o CORS
+    throw new Error('No se puede conectar con el servidor. ¿Está el backend activo en el puerto 3000?');
+  }
   if (res.status === 401) {
     clearAuth();
     if (window.location.pathname.endsWith('citas.html') || window.location.pathname.endsWith('cita-confirmada.html')) {
@@ -70,7 +89,7 @@ async function api(endpoint, options = {}) {
   }
   if (!res.ok) {
     const err = await res.json().catch(() => ({}));
-    throw new Error(err.error || 'Error en la petición');
+    throw new Error(err.error || `Error ${res.status} del servidor`);
   }
   return res.json();
 }
@@ -117,13 +136,21 @@ function initRegistro() {
     e.preventDefault();
     alert.style.display = 'none';
 
-    // Validación del lado del cliente
+    // Leer campos con form.elements
+    const val = (name) => (form.elements[name] ? form.elements[name].value.trim() : '');
+
+    const nombre_completo = val('nombre_completo');
+    const correo = val('correo');
+    const telefono = val('telefono');
+    const fecha_nacimiento = val('fecha_nacimiento');
+    const contrasena = form.elements['contrasena'] ? form.elements['contrasena'].value : '';
+
+    // Validación: nombre, correo, contraseña y fecha de nacimiento obligatorios
     const faltantes = [];
-    if (!form.nombre_completo.value.trim()) faltantes.push('Nombre completo');
-    if (!form.correo.value.trim()) faltantes.push('Correo electrónico');
-    if (!form.contrasena.value.trim()) faltantes.push('Contraseña');
-    if (!form.tipo_documento.value.trim()) faltantes.push('Tipo de documento');
-    if (!form.numero_documento.value.trim()) faltantes.push('Número de documento');
+    if (!nombre_completo) faltantes.push('Nombre completo');
+    if (!correo) faltantes.push('Correo electrónico');
+    if (!fecha_nacimiento) faltantes.push('Fecha de nacimiento');
+    if (!contrasena) faltantes.push('Contraseña');
 
     if (faltantes.length > 0) {
       alert.textContent = 'Faltan campos obligatorios: ' + faltantes.join(', ');
@@ -131,22 +158,27 @@ function initRegistro() {
       return;
     }
 
-    const payload = {
-      nombre_completo: form.nombre_completo.value.trim(),
-      correo: form.correo.value.trim(),
-      telefono: form.telefono.value.trim(),
-      tipo_documento: form.tipo_documento.value.trim(),
-      numero_documento: form.numero_documento.value.trim(),
-      contrasena: form.contrasena.value,
-    };
+    const payload = { nombre_completo, correo, telefono, fecha_nacimiento, contrasena };
+
+    console.log('[Registro] Enviando datos:', payload);
+
+    const btn = form.querySelector('button[type="submit"]');
+    const textoOriginal = btn ? btn.textContent : '';
+    if (btn) { btn.disabled = true; btn.textContent = 'Procesando...'; }
 
     try {
       const data = await api('/registro', { method: 'POST', body: JSON.stringify(payload) });
-      showToast('Registro exitoso. Ahora inicia sesión.');
-      setTimeout(() => { window.location.href = 'login.html'; }, 1200);
-    } catch (err) {
-      alert.textContent = err.message;
+      console.log('[Registro] Respuesta del servidor:', data);
+      alert.className = 'alert alert-success';
+      alert.textContent = 'Registro exitoso. Redirigiendo al inicio de sesión...';
       alert.style.display = 'block';
+      setTimeout(() => { window.location.href = 'login.html'; }, 1500);
+    } catch (err) {
+      console.error('[Registro] Error:', err);
+      alert.className = 'alert alert-error';
+      alert.textContent = err.message || 'No se pudo conectar con el servidor.';
+      alert.style.display = 'block';
+      if (btn) { btn.disabled = false; btn.textContent = textoOriginal; }
     }
   };
 }
@@ -159,16 +191,32 @@ function initLogin() {
   form.onsubmit = async (e) => {
     e.preventDefault();
     alert.style.display = 'none';
+
+    const correo = form.elements['correo'] ? form.elements['correo'].value.trim() : '';
+    const contrasena = form.elements['contrasena'] ? form.elements['contrasena'].value : '';
+
+    if (!correo || !contrasena) {
+      alert.textContent = 'Introduce correo y contraseña';
+      alert.style.display = 'block';
+      return;
+    }
+
+    const btn = form.querySelector('button[type="submit"]');
+    const textoOriginal = btn ? btn.textContent : '';
+    if (btn) { btn.disabled = true; btn.textContent = 'Entrando...'; }
+
     try {
       const data = await api('/login', {
         method: 'POST',
-        body: JSON.stringify({ correo: form.correo.value, contrasena: form.contrasena.value }),
+        body: JSON.stringify({ correo, contrasena }),
       });
       setAuth(data.usuario, data.token || 'demo-token');
       window.location.href = 'citas.html';
     } catch (err) {
-      alert.textContent = err.message;
+      alert.className = 'alert alert-error';
+      alert.textContent = err.message || 'No se pudo conectar con el servidor.';
       alert.style.display = 'block';
+      if (btn) { btn.disabled = false; btn.textContent = textoOriginal; }
     }
   };
 }
