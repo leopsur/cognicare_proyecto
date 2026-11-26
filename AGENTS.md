@@ -6,14 +6,13 @@ Proyecto educativo de citas médicas. Tres servicios por Docker Compose (Postgre
 
 ```bash
 docker compose up -d --build      # levantar todo; obligatorio tras editar backend_ejemplo/ o su Dockerfile
-docker compose down -v            # parar Y borrar la BD: obligatorio tras editar base_datos_cognicare.sql
+docker compose down -v            # parar y borrar el volumen de BD (usuarios y citas incluidos): obligatorio tras editar base_datos_cognicare.sql
 docker compose logs -f backend
 docker compose ps
 curl http://localhost:3000/api/especialidades
 ```
 
-- Docker no requiere root aquí. Hay `node` v22 en PATH pero **no hay `npm`**: no intentes `npm install` ni `npm start` en local; las dependencias se instalan dentro del contenedor (`backend_ejemplo/Dockerfile`).
-- `backend_ejemplo/.env.example` **sí existe**, pero no hay `npm` en PATH: el flujo local del README (`cp .env.example .env`, `npm install`) no es usable aquí. En Docker los valores de entorno los inyecta `docker-compose.yml`.
+- Docker no requiere root. Hay `node` v22 pero **no hay `npm`**: las dependencias se instalan en el contenedor (`npm install --production` en `backend_ejemplo/Dockerfile`). El flujo local del README (`cp .env.example .env`, `npm install`) no es usable; `docker-compose.yml` inyecta las variables.
 
 ## Arquitectura y entradas reales
 
@@ -32,7 +31,7 @@ curl http://localhost:3000/api/especialidades
 
 - `frontend/` contiene 5 HTML (`index`, `registro`, `login`, `citas`, `cita-confirmada`), `app.js`, `style.css` y `assets/`. No hay framework ni bundler.
 - `const API_BASE = 'http://localhost:3000/api'` está hardcodeado al inicio de `frontend/app.js`. Si cambias el puerto del backend en Docker, cámbialo también aquí.
-- **Cache busting**: los cinco HTML cargan `style.css?v=6` y `app.js?v=3`. Tras editar JS/CSS, sube el número en **todos los HTML** o el navegador servirá la versión antigua; verifica con Ctrl+Shift+R o incógnito.
+- **Cache busting**: los cinco HTML cargan CSS/JS con `?v=`. Tras editar `app.js` o `style.css`, incrementa ese número en **los cinco HTML** o el navegador servirá la versión antigua (Ctrl+Shift+R o incógnito).
 - Sesión en localStorage: `cognicare_token`, `cognicare_user` y `cognicare_cita_confirmada`. La página de confirmación solo lee esa última clave y redirige a `citas.html` si no existe. `citas.html` exige sesión únicamente en el cliente (`requireAuth()` en app.js), no en el servidor.
 - El formulario de contacto de `index.html` es decorativo: no tiene endpoint ni handler.
 
@@ -46,13 +45,22 @@ curl http://localhost:3000/api/especialidades
 
 - `opencode.json` registra dos MCP locales escritos en `mcp-servers/` con Python estándar: `cognicare-db` (solo lectura sobre la BD vía `docker compose exec ... psql`) y `cognicare-files` (archivos del proyecto con rutas restringidas). Usan `PYTHONDONTWRITEBYTECODE=1` para no generar `__pycache__`.
 - `.opencode/skills/` contiene dos Skills propias: `cognicare-verificacion` (comprobar contenedores/API/configuración) y `cognicare-registro-login` (diagnosticar registro, login y caché). OpenCode las descubre solas; se cargan con la herramienta `skill`.
-- `.opencode/plugins/` tiene dos plugins locales que se cargan solos: `cognicare_estado_stack` (estado de contenedores + respuesta de la API) y `cognicare_verificar_config` (comprueba `API_BASE` contra el puerto de Docker y lista las rutas). Verificar con `opencode mcp list` y `opencode plugin list`.
+- `.opencode/plugins/`: plugins locales `cognicare.doctor` → herramienta `cognicare_estado_stack` (contenedores + API) y `cognicare.api-guard` → `cognicare_verificar_config` (`API_BASE` vs. puerto Docker y rutas). Verificar con `opencode plugin list`.
 - Tras cambiar el comando o el entorno de un MCP en `opencode.json`, `opencode mcp list` puede seguir mostrando el error anterior hasta ejecutar `opencode service restart` (ocurrió con un `tools/list` inválido).
-- `engram` es un MCP **global** de memoria persistente, opcional y ajeno a la tarea: binario en `~/.local/bin/engram`, BD en `~/.engram/engram.db`. Si aparece `failed`, reinstala el release verificado y ejecuta `opencode service restart`.
+- `engram` es un MCP global opcional y ajeno a la tarea: binario v3.7.2 en `~/.local/bin/engram`, BD en `~/.engram/engram.db`. Si aparece `failed`, ejecuta `opencode service restart`.
 
 ## Verificación rápida
 
-No hay tests ni lint. Comprueba a mano con `docker compose ps`, `curl -s http://localhost:3000/api/especialidades` y un `POST /api/registro` de prueba. Para revisar la consistencia de puertos/rutas usa `cognicare_verificar_config`.
+No hay tests ni lint.
+
+```bash
+docker compose ps
+curl -s http://localhost:3000/api/especialidades
+curl -s -X POST http://localhost:3000/api/registro -H 'Content-Type: application/json' \
+  -d '{"nombre_completo":"Prueba","correo":"prueba@test.com","contrasena":"123456","fecha_nacimiento":"2000-01-01"}'
+```
+
+Para revisar consistencia de puertos/rutas usa `cognicare_verificar_config`.
 
 ## Referencias
 
