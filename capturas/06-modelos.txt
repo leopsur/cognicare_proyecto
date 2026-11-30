@@ -1,0 +1,7 @@
+Modelos usados por el proyecto
+(IDs reales del catálogo)
+
+$ opencode models | grep -E '^(opencode/big-pickle|opencode/nemotron-3\.5-super-vl-free|openrouter/baidu/ernie-5\.5-flash-preview:free)$'
+opencode/big-pickle
+opencode/nemotron-3.5-super-vl-free
+openrouter/baidu/ernie-5.5-flash-preview:free

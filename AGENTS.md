@@ -69,4 +69,4 @@ Para revisar consistencia de puertos/rutas usa `cognicare_verificar_config`.
 - `INFORME_GOOGLE_DOCS.md` — informe completo de la rúbrica (apartados 3 y 4), listo para copiar en Google Docs.
 - `INFORME_GOOGLE_DOCS.docx` — versión Word generada con `pandoc` desde el MD; se abre directamente con Google Docs en Drive. Tras editar el MD, regenerar con `pandoc INFORME_GOOGLE_DOCS.md -t docx -o INFORME_GOOGLE_DOCS.docx`.
 - `PROVEEDOR_IA.md` — ficha visible de los Providers usados: `opencode` (Big Pickle, Nemotron 3.5 Super VL Free) y `openrouter` (ERNIE-5.5-Flash-Preview free).
-- `PROPUESTA_COGNICARE_CITAS.md`, `arquitectura_sistema.md`, `tarea.pdf` — contexto del proyecto.
+- `PROPUESTA_COGNICARE_CITAS.md`, `arquitectura_sistema.md` — contexto del proyecto. Los PDF originales de la tarea (`tarea.pdf` y `T.1.1 Empresa que usa Inteligencia Artificial.pdf`) no se incluyen en el repositorio.

@@ -1,0 +1,13 @@
+$ curl -X POST http://localhost:3000/api/registro \
+    -H 'Content-Type: application/json' \
+    -d '{"nombre_completo":"Paciente Captura","correo":"captura-1796065866@test.com","contrasena":"123456","fecha_nacimiento":"1995-05-20"}'
+
+{"mensaje":"Usuario registrado correctamente","usuario":{"id_usuario":2,"nombre_completo":"Paciente Captura","correo":"captura-1796065866@test.com","telefono":null,"fecha_nacimiento":"1995-05-20T00:00:00.000Z"}}
+HTTP 201
+
+$ curl -X POST http://localhost:3000/api/login \
+    -H 'Content-Type: application/json' \
+    -d '{"correo":"captura-1796065866@test.com","contrasena":"123456"}'
+
+{"mensaje":"Inicio de sesión exitoso","usuario":{"id_usuario":2,"nombre_completo":"Paciente Captura","correo":"captura-1796065866@test.com"}}
+HTTP 200

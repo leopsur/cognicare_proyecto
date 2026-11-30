@@ -1,0 +1,24 @@
+$ cognicare_estado_stack
+CONTENEDORES
+SERVICE    STATUS
+backend    Up 54 minutes
+db         Up 55 minutes (healthy)
+frontend   Up 54 minutes
+
+
+API
+HTTP 200 — [{"id_especialidad":2,"nombre":"Cardiología","descripcion":"Especialidad en corazón y sistema circulatorio","activo":true,"fecha_creacion":"2026-11-30T18:15:19.
+
+$ cognicare_verificar_config
+API_BASE: http://localhost:3000/api
+Puerto en app.js: 3000
+Puertos del backend en docker-compose.yml: 3000
+Resultado: OK — coinciden
+
+Rutas del API:
+  - POST /api/registro
+  - POST /api/login
+  - GET /api/especialidades
+  - GET /api/medicos
+  - POST /api/citas
+  - GET /api/usuarios/:id/citas

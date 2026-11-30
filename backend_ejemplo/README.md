@@ -1,31 +1,35 @@
-# Backend Ejemplo — CogniCare AI Citas Médicas
+# Backend — CogniCare AI
 
-## Instalación rápida
+API Node.js + Express + PostgreSQL para el proyecto educativo de citas médicas.
 
-1. Copia el archivo de entorno:
-   ```bash
-   cp .env.example .env
-   ```
+## Levantar el backend
 
-2. Edita `.env` con tus credenciales de PostgreSQL y API Keys.
+El flujo real del proyecto es Docker Compose desde la raíz del repositorio:
 
-3. Instala dependencias:
-   ```bash
-   npm install
-   ```
+```bash
+docker compose up -d --build
+```
 
-4. Crea la base de datos y ejecuta el esquema:
-   ```bash
-   createdb cognicare_citas
-   psql -d cognicare_citas -f ../base_datos_cognicare.sql
-   ```
+- API: `http://localhost:3000/api`
+- Web: `http://localhost`
+- Logs: `docker compose logs -f backend`
 
-5. Inicia el servidor:
-   ```bash
-   npm start
-   ```
+Las variables de entorno (`DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `PORT`) las inyecta `docker-compose.yml`; no hace falta copiar `.env` ni ejecutar `npm install` en el equipo anfitrión. Las dependencias se instalan dentro de la imagen (`backend_ejemplo/Dockerfile`).
 
-El servidor quedará en `http://localhost:3000`.
+**Importante:** el código del backend no está montado como volumen. Después de editar `server.js` o el `Dockerfile` hay que ejecutar `docker compose up -d --build`; un `restart` no aplica los cambios.
+
+## Base de datos
+
+PostgreSQL corre en el contenedor `cognicare_db`. El esquema `../base_datos_cognicare.sql` se monta en `/docker-entrypoint-initdb.d/01-init.sql` y solo se ejecuta cuando el volumen `cognicare_data` está vacío.
+
+Si cambias el SQL y necesitas reinicializar:
+
+```bash
+docker compose down -v
+docker compose up -d --build
+```
+
+Eso borra usuarios y citas existentes.
 
 ## Rutas principales
 
@@ -34,8 +38,10 @@ El servidor quedará en `http://localhost:3000`.
 | POST | `/api/registro` | Registrar paciente |
 | POST | `/api/login` | Iniciar sesión |
 | GET | `/api/especialidades` | Listar especialidades |
-| GET | `/api/medicos` | Listar médicos |
-| POST | `/api/citas` | Generar cita médica |
-| GET | `/api/usuarios/:id/citas` | Citas de un usuario |
+| GET | `/api/medicos` | Listar médicos (filtro opcional `?id_especialidad=`) |
+| POST | `/api/citas` | Generar cita médica (requiere `Bearer`) |
+| GET | `/api/usuarios/:id/citas` | Citas de un usuario (requiere `Bearer`) |
 
-> ⚠️ Este es un ejemplo educativo. Para producción, añade hash de contraseñas (bcrypt), autenticación JWT, validación de datos y manejo de errores más robusto.
+## Nota educativa
+
+Este es un ejemplo didáctico. Las contraseñas se guardan en texto plano en `contrasena_hash`, `/api/login` no emite un token real y `requireAuth` acepta cualquier `Bearer` no vacío. No lo uses en producción sin añadir hash de contraseñas, autenticación real, validación y control de acceso.

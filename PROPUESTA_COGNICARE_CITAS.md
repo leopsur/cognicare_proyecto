@@ -108,7 +108,7 @@ La presentación contendrá capturas de pantalla, ejemplos de configuración y d
 
 ## 9. Conclusiones (pendiente de completar por el alumno)
 
-Esta sección debe ser redactada por el alumno o grupo al finalizar el proyecto, basándose en su experiencia real de desarrollo. Debe incluir obligatoriamente los siguientes apartados, según indica tarea.pdf:
+Esta sección debe ser redactada por el alumno o grupo al finalizar el proyecto, basándose en su experiencia real de desarrollo. Debe incluir obligatoriamente los siguientes apartados, según indica el enunciado original de la tarea (no incluido en el repositorio):
 
 1. **Dificultades encontradas:** ¿Qué problemas surgieron al integrar las Skills, MCPs, Provider y Plugins? ¿Qué costó más configurar o hacer funcionar?
 2. **Herramientas que han resultado más útiles:** ¿Cuál de las herramientas integradas aportó mayor valor al desarrollo y por qué?
@@ -117,4 +117,4 @@ Esta sección debe ser redactada por el alumno o grupo al finalizar el proyecto,
 
 ---
 
-> *Proyecto basado en el documento "tarea.pdf" y en la empresa CogniCare AI desarrollada en tareas anteriores.*
+> *Proyecto basado en el enunciado original de la tarea (no incluido en el repositorio) y en la empresa CogniCare AI desarrollada en tareas anteriores.*

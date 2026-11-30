@@ -79,4 +79,4 @@ docker compose logs db
 La mayoría de los problemas son de conexión a la base de datos; asegúrate de que el contenedor `cognicare_db` esté sano antes de que el backend intente conectar.
 
 ---
-*Proyecto CogniCare AI — Diseño inspirado en AZ Salud, basado en tarea.pdf y T.1.1 Empresa que usa Inteligencia Artificial.pdf*
+*Proyecto CogniCare AI — Diseño inspirado en AZ Salud. Los documentos originales de la tarea no se incluyen en el repositorio.*

@@ -1,0 +1,17 @@
+cognicare_proyecto
+├── .opencode
+│   ├── plugins
+│   │   ├── cognicare-api-guard
+│   │   │   └── index.js
+│   │   └── cognicare-doctor
+│   │       └── index.js
+│   └── skills
+│       ├── cognicare-registro-login
+│       │   └── SKILL.md
+│       └── cognicare-verificacion
+│           └── SKILL.md
+├── mcp-servers
+│   ├── cognicare_db.py
+│   ├── cognicare_files.py
+│   └── mcp_base.py
+└── opencode.json
