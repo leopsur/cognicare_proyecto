@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CogniCare AI — Sistema de Citas Médicas con Inteligencia Artificial</title>
+  <link rel="stylesheet" href="style.css?v=6" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body>
+  <!-- ==================== NAVBAR SUPERIOR ==================== -->
+  <header class="navbar">
+    <div class="top-bar">
+      <div class="container">
+        <div class="top-left">
+          <span><i class="fa-solid fa-location-dot"></i> Sevilla, España</span>
+          <span><i class="fa-solid fa-phone"></i> +34 955 12 34 56</span>
+          <span><i class="fa-solid fa-envelope"></i> contacto@cognicare.ai</span>
+        </div>
+        <div class="top-right">
+          <a href="login.html" class="btn-small"><i class="fa-solid fa-right-to-bracket"></i> Iniciar sesión</a>
+          <a href="registro.html" class="btn-small btn-primary-small"><i class="fa-solid fa-user-plus"></i> Registrarse</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="main-bar">
+      <div class="container">
+        <div class="logo">
+          <a href="index.html">
+            <span class="logo-text">Cogni<span style="color:#20c997">Care</span> AI</span>
+          </a>
+        </div>
+
+        <nav class="nav-menu">
+          <a href="index.html">Inicio</a>
+          <a href="#servicios">Servicios</a>
+          <a href="#nosotros">Empresa</a>
+          <a href="#beneficios">Beneficios</a>
+          <a href="#contacto">Contáctanos</a>
+        </nav>
+
+        <div class="nav-cta">
+          <a href="login.html" class="btn-nav"><i class="fa-solid fa-right-to-bracket"></i> Iniciar sesión</a>
+        </div>
+
+        <button class="mobile-toggle" id="mobile-toggle">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO ==================== -->
+  <section class="hero">
+    <div class="hero-content">
+      <span class="badge">Sistema nativo de Inteligencia Artificial</span>
+      <h1>Citas médicas inteligentes,<br>atención humana de calidad</h1>
+      <p>Plataforma SaaS de triaje médico automatizado, monitoreo biométrico y soporte a la decisión clínica en tiempo real.</p>
+    </div>
+    <div class="hero-image">
+      <img src="assets/hero-medico.jpg" alt="CogniCare AI" class="imagen-salud" />
+    </div>
+  </section>
+
+  <!-- ==================== SERVICIOS ==================== -->
+  <section id="servicios" class="servicios">
+    <div class="container">
+      <div class="section-header">
+        <h2>Nuestros Servicios</h2>
+        <p>Soluciones de salud impulsadas por IA para optimizar tu atención médica</p>
+      </div>
+
+      <div class="servicios-grid">
+        <div class="servicio-card">
+          <div class="servicio-icon"><i class="fa-solid fa-stethoscope"></i></div>
+          <h3>Triaje Médico Automatizado</h3>
+          <p>Evalúa síntomas de forma inteligente y orienta al paciente hacia la especialidad correcta, reduciendo tiempos de espera.</p>
+          <a href="login.html" class="btn-ver">Requiere iniciar sesión <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="servicio-card">
+          <div class="servicio-icon"><i class="fa-solid fa-heart-pulse"></i></div>
+          <h3>Monitoreo Biométrico</h3>
+          <p>Seguimiento de constantes vitales en tiempo real con dispositivos integrados y alertas tempranas para el paciente y el médico.</p>
+          <a href="#monitoreo" class="btn-ver">Ver detalle <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="servicio-card">
+          <div class="servicio-icon"><i class="fa-solid fa-brain"></i></div>
+          <h3>Soporte a Decisión Clínica</h3>
+          <p>IA que analiza radiografías e historiales asistiendo al médico, siempre bajo supervisión humana y guías clínicas oficiales.</p>
+          <a href="#soporte" class="btn-ver">Ver detalle <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="servicio-card">
+          <div class="servicio-icon"><i class="fa-solid fa-calendar-check"></i></div>
+          <h3>Agendamiento de Citas</h3>
+          <p>Reserva tu cita médica con el profesional disponible en el horario que mejor se adapte a ti.</p>
+          <a href="login.html" class="btn-ver">Requiere iniciar sesión <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Detalle Monitoreo Biométrico -->
+  <section id="monitoreo" class="detalle-servicio">
+    <div class="container">
+      <div class="detalle-grid">
+        <div class="detalle-texto">
+          <h2>Monitoreo Biométrico</h2>
+          <p>Nuestro sistema captura datos del entorno a través de sensores físicos y digitales: micrófonos para el audio de la consulta, cámaras para el análisis visual de lesiones y dispositivos biométricos que miden constantes vitales en tiempo real.</p>
+          <ul class="lista-caracteristicas">
+            <li><i class="fa-solid fa-check"></i> Medición de presión arterial, pulso y temperatura en tiempo real</li>
+            <li><i class="fa-solid fa-check"></i> Análisis visual de lesiones mediante cámara</li>
+            <li><i class="fa-solid fa-check"></i> Alertas automáticas ante valores anómalos</li>
+            <li><i class="fa-solid fa-check"></i> Historial de constantes disponible para el médico</li>
+          </ul>
+          <a href="login.html" class="btn btn-primary">Acceder al monitoreo</a>
+        </div>
+        <div class="detalle-imagen">
+          <img src="assets/iasalud.jpg" alt="Monitoreo Biométrico" class="imagen-salud" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Detalle Soporte a Decisión Clínica -->
+  <section id="soporte" class="detalle-servicio detalle-servicio-inverso">
+    <div class="container">
+      <div class="detalle-grid">
+        <div class="detalle-imagen">
+          <img src="assets/iasalud2.jpg" alt="Soporte a Decisión Clínica" class="imagen-salud" />
+        </div>
+        <div class="detalle-texto">
+          <h2>Soporte a Decisión Clínica</h2>
+          <p>Representación del conocimiento mediante ontologías médicas y reglas de producción ("Si-Entonces") para estructurar protocolos clínicos formales. La IA utiliza razonamiento con encadenamiento hacia adelante y hacia atrás, manejando la incertidumbre con modelos probabilísticos.</p>
+          <ul class="lista-caracteristicas">
+            <li><i class="fa-solid fa-check"></i> Ontologías médicas y reglas Si-Entonces</li>
+            <li><i class="fa-solid fa-check"></i> Redes neuronales profundas para imágenes radiológicas</li>
+            <li><i class="fa-solid fa-check"></i> Encadenamiento hacia adelante y hacia atrás</li>
+            <li><i class="fa-solid fa-check"></i> Manejo de incertidumbre con lógica probabilística</li>
+          </ul>
+          <a href="login.html" class="btn btn-primary">Acceder al soporte clínico</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== BENEFICIOS ==================== -->
+  <section id="beneficios" class="beneficios">
+    <div class="container">
+      <div class="section-header">
+        <h2>Beneficios de CogniCare AI</h2>
+        <p>Lo que nuestra plataforma te brinda para una atención médica más eficiente y segura</p>
+      </div>
+
+      <div class="beneficios-grid">
+        <div class="beneficio-item">
+          <div class="beneficio-icon"><i class="fa-solid fa-bolt"></i></div>
+          <div>
+            <h3>Eficiencia Operativa</h3>
+            <p>Atender a más pacientes en menos tiempo, optimizando la agenda médica y reduciendo costes de atención hospitalaria.</p>
+          </div>
+        </div>
+
+        <div class="beneficio-item">
+          <div class="beneficio-icon"><i class="fa-solid fa-globe"></i></div>
+          <div>
+            <h3>Acceso Universal</h3>
+            <p>Democratiza el acceso a diagnósticos preliminares en zonas rurales o desatendidas mediante telemedicina.</p>
+          </div>
+        </div>
+
+        <div class="beneficio-item">
+          <div class="beneficio-icon"><i class="fa-solid fa-shield-halved"></i></div>
+          <div>
+            <h3>Ética y Privacidad</h3>
+            <p>Cumplimiento con estándares ISO/IEC y marco Responsible AI Institute, garantizando datos médicos seguros.</p>
+          </div>
+        </div>
+
+        <div class="beneficio-item">
+          <div class="beneficio-icon"><i class="fa-solid fa-user-doctor"></i></div>
+          <div>
+            <h3>Supervisión Humana</h3>
+            <p>La IA sugiere, pero el médico valida. Interfaz tipo Copiloto Médico con confirmación requerida antes de diagnósticos.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== NOSOTROS ==================== -->
+  <section id="nosotros" class="nosotros">
+    <div class="container nosotros-grid">
+      <div class="nosotros-texto">
+        <h2>Sobre CogniCare AI</h2>
+        <p>Somos una startup nativa de inteligencia artificial enfocada en el sector de la salud y la telemedicina, con central en Sevilla, España. Nuestra plataforma SaaS B2B ofrece triaje médico automatizado, monitoreo biométrico y soporte a la decisión clínica en tiempo real.</p>
+        <p>La inteligencia artificial constituye el núcleo operativo y la propuesta de valor principal del negocio, permitiendo optimizar el diagnóstico inicial y reducir significativamente los costes de atención hospitalaria.</p>
+        <a href="registro.html" class="btn btn-primary">Únete a CogniCare AI</a>
+      </div>
+      <div class="nosotros-imagen">
+        <img src="assets/boceto.png" alt="CogniCare AI Empresa" class="imagen-salud" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CONTACTO ==================== -->
+  <section id="contacto" class="contacto">
+    <div class="container">
+      <div class="contacto-grid">
+        <div class="contacto-info">
+          <h2>Contáctanos</h2>
+          <p>¿Tienes dudas sobre nuestras citas médicas o servicios de IA? Escríbenos desde nuestra central en Sevilla.</p>
+          <div class="contacto-datos">
+            <div class="dato">
+              <i class="fa-solid fa-location-dot"></i>
+              <div>
+                <strong>Central</strong>
+                <span>Sevilla, España</span>
+              </div>
+            </div>
+            <div class="dato">
+              <i class="fa-solid fa-phone"></i>
+              <div>
+                <strong>Teléfono</strong>
+                <span>+34 955 12 34 56</span>
+              </div>
+            </div>
+            <div class="dato">
+              <i class="fa-solid fa-envelope"></i>
+              <div>
+                <strong>Email</strong>
+                <span>contacto@cognicare.ai</span>
+              </div>
+            </div>
+            <div class="dato">
+              <i class="fa-solid fa-clock"></i>
+              <div>
+                <strong>Horario</strong>
+                <span>Lunes a Viernes: 8:00 - 18:00</span>
+              </div>
+            </div>
+          </div>
+          <div class="redes">
+            <a href="#"><i class="fa-brands fa-facebook"></i></a>
+            <a href="#"><i class="fa-brands fa-twitter"></i></a>
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+          </div>
+        </div>
+        <div class="contacto-form">
+          <form>
+            <div class="form-group">
+              <label>Nombre completo</label>
+              <input type="text" placeholder="Juan Pérez" required />
+            </div>
+            <div class="form-group">
+              <label>Correo electrónico</label>
+              <input type="email" placeholder="juan@email.com" required />
+            </div>
+            <div class="form-group">
+              <label>Mensaje</label>
+              <textarea placeholder="¿En qué podemos ayudarte?" rows="4" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Enviar mensaje</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <a href="index.html" class="footer-logo">
+          <span class="footer-logo-icon"><i class="fa-solid fa-brain"></i></span>
+          <span>Cogni<span style="color:#20c997">Care</span> AI</span>
+        </a>
+        <p>Plataforma nativa de IA para la gestión de citas médicas y telemedicina. Central en Sevilla, España.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Empresa</h4>
+        <ul>
+          <li><a href="#nosotros">Sobre nosotros</a></li>
+          <li><a href="#beneficios">Beneficios</a></li>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#">Política de privacidad</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Servicios</h4>
+        <ul>
+          <li><a href="#servicios">Triaje Médico</a></li>
+          <li><a href="#monitoreo">Monitoreo Biométrico</a></li>
+          <li><a href="#soporte">Soporte Clínico IA</a></li>
+          <li><a href="login.html">Agendar Cita (requiere sesión)</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <ul>
+          <li><i class="fa-solid fa-location-dot"></i> Sevilla, España</li>
+          <li><i class="fa-solid fa-phone"></i> +34 955 12 34 56</li>
+          <li><i class="fa-solid fa-envelope"></i> contacto@cognicare.ai</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 CogniCare AI — Sevilla, España. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="app.js?v=5"></script>
+</body>
+</html>

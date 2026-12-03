@@ -1,0 +1,53 @@
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: cognicare_db
+    environment:
+      POSTGRES_DB: cognicare_citas
+      POSTGRES_USER: cognicare
+      POSTGRES_PASSWORD: cognicare123
+    volumes:
+      - cognicare_data:/var/lib/postgresql/data
+      - ./base_datos_cognicare.sql:/docker-entrypoint-initdb.d/01-init.sql
+    ports:
+      - "5433:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cognicare -d cognicare_citas"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: ./backend_ejemplo
+    container_name: cognicare_backend
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PORT: 3000
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: cognicare_citas
+      DB_USER: cognicare
+      DB_PASSWORD: cognicare123
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      JWT_SECRET: cambiate_este_secreto_en_produccion
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./base_datos_cognicare.sql:/app/base_datos_cognicare.sql:ro
+    restart: unless-stopped
+
+  frontend:
+    image: nginx:alpine
+    container_name: cognicare_frontend
+    ports:
+      - "80:80"
+    volumes:
+      - ./frontend:/usr/share/nginx/html:ro
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  cognicare_data:

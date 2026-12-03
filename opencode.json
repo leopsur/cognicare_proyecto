@@ -1,0 +1,19 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "cognicare-db": {
+        "type": "local",
+        "command": ["python3", "mcp-servers/cognicare_db.py"],
+        "cwd": ".",
+        "environment": { "PYTHONDONTWRITEBYTECODE": "1" }
+      },
+      "cognicare-files": {
+        "type": "local",
+        "command": ["python3", "mcp-servers/cognicare_files.py"],
+        "cwd": ".",
+        "environment": { "PYTHONDONTWRITEBYTECODE": "1" }
+      }
+    }
+  }
+}

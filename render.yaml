@@ -1,0 +1,39 @@
+# Despliegue completo de CogniCare AI en Render.
+#
+# Crea una base PostgreSQL, un backend Node y un sitio estático para el
+# frontend. El backend ejecuta init_db.js antes de arrancar para crear las
+# tablas y los datos de ejemplo la primera vez.
+
+databases:
+  - name: cognicare-leopsur-db
+    databaseName: cognicare_citas
+    user: cognicare
+    plan: free
+    region: oregon
+
+services:
+  - type: web
+    name: cognicare-leopsur-backend
+    runtime: node
+    plan: free
+    region: oregon
+    buildCommand: cd backend_ejemplo && npm install --omit=dev
+    startCommand: node backend_ejemplo/init_db.js && node backend_ejemplo/server.js
+    healthCheckPath: /api/especialidades
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: cognicare-leopsur-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+
+  - type: web
+    name: cognicare-leopsur-frontend
+    runtime: static
+    buildCommand: echo "Sitio estático CogniCare listo"
+    staticPublishPath: ./frontend

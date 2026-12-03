@@ -1,0 +1,14 @@
+# Vercel solo publica el frontend estático.
+# Evita subir documentos grandes y código del backend en cada deploy.
+backend_ejemplo/
+mcp-servers/
+openspec/
+.opencode/
+capturas/
+api/
+*.docx
+*.pdf
+*.sql
+.env
+.env.*
+node_modules/

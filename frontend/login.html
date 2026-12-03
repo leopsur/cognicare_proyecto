@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Iniciar sesión — CogniCare AI</title>
+  <link rel="stylesheet" href="style.css?v=6" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="top-bar">
+      <div class="container">
+        <div class="top-left">
+          <span><i class="fa-solid fa-location-dot"></i> Sevilla, España</span>
+          <span><i class="fa-solid fa-phone"></i> +34 955 12 34 56</span>
+        </div>
+        <div class="top-right">
+          <a href="index.html" class="btn-small"><i class="fa-solid fa-house"></i> Inicio</a>
+        </div>
+      </div>
+    </div>
+    <div class="main-bar">
+      <div class="container">
+        <div class="logo">
+          <a href="index.html">
+            <span class="logo-text">Cogni<span style="color:#20c997">Care</span> AI</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <section class="auth-page">
+    <div class="auth-card card">
+      <div class="card-header">
+        <div class="auth-icon"><i class="fa-solid fa-right-to-bracket"></i></div>
+        <h2>Bienvenido de vuelta</h2>
+        <p>Accede a tu panel de citas médicas</p>
+      </div>
+      <div class="alert alert-error" id="alert-login"></div>
+      <form id="form-login" novalidate>
+        <div class="form-group">
+          <label><i class="fa-solid fa-envelope"></i> Correo electrónico</label>
+          <input type="email" name="correo" placeholder="juan@email.com" required />
+        </div>
+        <div class="form-group">
+          <label><i class="fa-solid fa-lock"></i> Contraseña</label>
+          <input type="password" name="contrasena" placeholder="••••••••" required />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%">Entrar</button>
+      </form>
+      <div class="form-footer">
+        ¿No tienes cuenta? <a href="registro.html">Regístrate aquí</a>
+      </div>
+    </div>
+  </section>
+  <div id="toast"></div>
+  <script src="app.js?v=5"></script>
+</body>
+</html>

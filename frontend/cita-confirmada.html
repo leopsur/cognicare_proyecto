@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cita Confirmada — CogniCare AI</title>
+  <link rel="stylesheet" href="style.css?v=6" />
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-brand">
+        <div class="mark">CC</div>
+        CogniCare AI
+      </a>
+      <div class="nav-links" id="nav-links">
+        <a href="citas.html">Volver a Mis Citas</a>
+      </div>
+      <div class="nav-actions">
+        <a href="index.html" class="btn btn-outline" id="btn-logout">Cerrar sesión</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="confirmada-page">
+    <div class="confirmada-card">
+      <div class="confirmada-icon"><i class="fa-solid fa-circle-check"></i></div>
+      <h2>¡Cita confirmada!</h2>
+      <p>Tu cita médica ha sido registrada con éxito. Puedes ver el detalle a continuación.</p>
+
+      <div class="detalle-cita">
+        <h3>📋 Detalle de la cita</h3>
+        <div class="detalle-item">
+          <span class="detalle-label">Médico</span>
+          <span class="detalle-valor" id="det-medico">—</span>
+        </div>
+        <div class="detalle-item">
+          <span class="detalle-label">Especialidad</span>
+          <span class="detalle-valor" id="det-especialidad">—</span>
+        </div>
+        <div class="detalle-item">
+          <span class="detalle-label">Fecha</span>
+          <span class="detalle-valor" id="det-fecha">—</span>
+        </div>
+        <div class="detalle-item">
+          <span class="detalle-label">Hora</span>
+          <span class="detalle-valor" id="det-hora">—</span>
+        </div>
+        <div class="detalle-item">
+          <span class="detalle-label">Motivo</span>
+          <span class="detalle-valor" id="det-motivo">—</span>
+        </div>
+        <div class="detalle-item">
+          <span class="detalle-label">Estado</span>
+          <span class="detalle-valor"><span class="badge badge-confirmada">Confirmada</span></span>
+        </div>
+      </div>
+
+      <div class="confirmada-actions">
+        <a href="citas.html" class="btn btn-primary">Volver a Mis Citas</a>
+        <a href="index.html" class="btn btn-outline">Página principal</a>
+      </div>
+    </div>
+  </section>
+  <script src="app.js?v=5"></script>
+</body>
+</html>
