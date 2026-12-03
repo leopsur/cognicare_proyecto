@@ -1,9 +1,0 @@
-$ opencode mcp list
-✓ cognicare-db     connected
-✓ cognicare-files  connected
-✓ engram           connected
-
-$ opencode plugin list
-ID                   VERSION  SOURCE
-cognicare.api-guard  local    /home/alumnadotarde/Descargas/cognicare_proyecto/.opencode/plugins/cognicare-api-guard/index.js
-cognicare.doctor     local    /home/alumnadotarde/Descargas/cognicare_proyecto/.opencode/plugins/cognicare-doctor/index.js
