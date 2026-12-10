@@ -1,24 +1,9 @@
-# Dependencias
 node_modules/
-
-# Variables de entorno reales
 .env
 .env.*
 !.env.example
-
-# Despliegue
-.vercel/
-.render/
-
-# Python / MCP locales
 __pycache__/
 *.pyc
-
-# Bloqueos de LibreOffice y temporales
-.~lock.*
-*.tmp
 *.log
-
-# Sistema
 .DS_Store
 Thumbs.db

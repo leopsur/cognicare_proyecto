@@ -17,8 +17,8 @@ services:
     runtime: node
     plan: free
     region: oregon
-    buildCommand: cd backend_ejemplo && npm install --omit=dev
-    startCommand: node backend_ejemplo/init_db.js && node backend_ejemplo/server.js
+    buildCommand: cd backend && npm install --omit=dev
+    startCommand: node backend/init_db.js && node backend/server.js
     healthCheckPath: /api/especialidades
     envVars:
       - key: NODE_VERSION
