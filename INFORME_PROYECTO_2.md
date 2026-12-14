@@ -22,7 +22,7 @@ Este documento detalla cómo cada punto de la rúbrica de la Tarea 2 ha sido imp
 ### 2. Contexto del Proyecto: `AGENTS.md`
 - **Qué se pedía:** Crear un archivo `AGENTS.md` que defina el contexto, arquitectura, tecnologías, estructura, normas de programación, criterios de seguridad e instrucciones para los agentes.
 - **Dónde está:** En la raíz del repositorio (`AGENTS.md`).
-- **Cómo explicarlo:** `AGENTS.md` actúa como la constitución operativa del proyecto. Detalla la arquitectura (Frontend estático, Backend Node.js/Express, Base de Datos PostgreSQL, despliegue en Render), la estructura de carpetas, el manejo de errores HTTP, las convenciones de caché (`?v=N`) y las reglas de seguridad.
+- **Cómo explicarlo:** `AGENTS.md` actúa como la constitución operativa del proyecto y fuente única de verdad para cualquier agente que se incorpora sin historial previo. Detalla objetivos, arquitectura (Frontend estático, Backend Node.js/Express, PostgreSQL, Render), estructura de carpetas, normas de programación (HTTP, ramas, cache busting), criterios de diseño/seguridad (scrypt, `req.usuario`), las instrucciones generales (§6.7) y la utilidad demostrada por agente (§6.8, captura `capturas/orquestador/03-uso-agents-md.png`), donde arquitectura/backend/frontend/testing aplican sus secciones con evidencia `archivo:línea`.
 
 ---
 

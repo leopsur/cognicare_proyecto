@@ -6,6 +6,7 @@ Las capturas están separadas por agente. Las imágenes de terminal muestran la 
 
 - `01-flujo-a-seguridad-reparto.png` — Reparto del Flujo A (`seguridad-auth-citas`) a arquitectura, backend, frontend y testing, con IDs de sesión y correcciones derivadas.
 - `02-flujo-b-responsive-reparto.png` — Reparto del Flujo B (`mejora-responsive-movil`) y resultado verificado.
+- `03-uso-agents-md.png` — Demostración de uso de `AGENTS.md` (§6.7–§6.8): los cuatro especialistas aplican sus reglas con evidencia `archivo:línea`.
 
 ## arquitectura/
 

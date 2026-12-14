@@ -22,6 +22,7 @@
 - **Orquestador:** lee OpenSpec, reparte tareas con `subagent`, revisa informes y valida el cierre. No edita código.
 - **Arquitectura, Backend, Frontend y Testing:** especialistas con permisos limitados a su área.
 - Definiciones ejecutables en `.opencode/agents/*.md`; contexto común en `AGENTS.md`.
+- `AGENTS.md` es la fuente única de verdad: cada agente lo lee al incorporarse (§6.7) y aplica sus secciones (§6.8). Demostración real en `capturas/orquestador/03-uso-agents-md.png`.
 - Evidencias separadas por agente en `capturas/`.
 
 ## Diapositiva 4 · Agentes y skills (detalle)

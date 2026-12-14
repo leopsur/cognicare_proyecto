@@ -1,6 +1,6 @@
 # AGENTS.md — CogniCare AI (Proyecto 2: Sistema Multiagente y OpenSpec)
 
-Documento maestro de contexto y reglas operativas para el equipo de agentes autónomos y el desarrollo guiado por especificaciones (Spec-Driven Development) en CogniCare AI.
+Documento maestro de contexto y reglas operativas para el equipo de agentes autónomos y el desarrollo guiado por especificaciones (Spec-Driven Development) en CogniCare AI. Es la **fuente única de verdad** que lee cualquier agente (humano o IA) al incorporarse a una sesión sin contexto previo: describe qué es el proyecto, cómo está construido, qué reglas debe cumplir y cómo se coordina el equipo, de modo que todos los agentes trabajen con las mismas decisiones aunque no compartan historial de conversación.
 
 ## 1. Descripción y Objetivos del Proyecto
 
@@ -32,12 +32,14 @@ cognicare_proyecto/
 ├── frontend/                  # Interfaz web (HTML, CSS, JS, assets/)
 ├── mcp-servers/               # Servidores MCP en Python (cognicare_db.py, cognicare_files.py, mcp_base.py)
 ├── .opencode/                 # Configuración de OpenCode, skills y plugins locales
+│   ├── agents/                # Definiciones ejecutables de agentes (orquestador + especialistas)
 │   ├── plugins/               # cognicare.doctor, cognicare.api-guard
-│   └── skills/                # cognicare-verificacion, cognicare-registro-login
+│   └── skills/                # cognicare-arquitectura, -frontend, -testing, -verificacion, -registro-login
 ├── openspec/                  # Gestión de especificaciones y propuestas (OpenSpec)
 │   ├── config.yaml            # Configuración de OpenSpec
-│   └── changes/               # Cambios activos y archivados (ej. seguridad-auth-citas)
-├── capturas/                  # Evidencias en capturas y registros de prueba por agente
+│   ├── specs/                 # Especificaciones principales vivas (autenticacion, citas, navegacion-responsive)
+│   └── changes/archive/       # Cambios completados y archivados (seguridad-auth-citas, mejora-responsive-movil)
+├── capturas/                  # Evidencias por agente (orquestador/, arquitectura/, backend/, frontend/, testing/)
 ├── base_datos_cognicare.sql   # Script SQL inicial (esquema y datos semilla)
 ├── render.yaml                # Blueprint de despliegue en Render
 ├── opencode.json              # Registro de MCPs locales
@@ -57,6 +59,8 @@ cognicare_proyecto/
 
 ## 5. Criterios de Diseño y Seguridad
 
+- **Diseño responsive y accesibilidad:** Interfaz sin frameworks, CSS con variables y media queries (390 px, 768 px y escritorio). Nada de la cabecera puede desbordar ni amontonarse en móvil; los controles interactivos (p. ej. el menú hamburguesa) deben ser operables y reflejar su estado (`aria-expanded`, etiquetas accesibles).
+- **Simplicidad visual:** Mantener la línea corporativa azul médico/verde turquesa, tarjetas y espaciado consistentes entre las cinco páginas.
 - **Seguridad en Autenticación:** Las contraseñas deben gestionarse mediante hash seguro (`crypto.scrypt` con sal aleatoria) y los tokens de sesión deben validar la identidad en el servidor (`req.usuario`), evitando confiar ciegamente en IDs enviados desde el cliente.
 - **Protección de Datos de Citas:** Las operaciones de creación y consulta de citas deben restringirse estrictamente al usuario autenticado (control de acceso mediante cabecera `Authorization: Bearer <token>`).
 - **CORS Estricto:** Restringir los orígenes permitidos en la API a los dominios autorizados de la aplicación web.
@@ -104,13 +108,40 @@ El sistema multiagente de CogniCare AI está compuesto por **un Agente Orquestad
 
 Se demuestran dos procesos completos: **Flujo A** (`seguridad-auth-citas`: scrypt, sesiones, logout y aislamiento de citas) y **Flujo B** (`mejora-responsive-movil`: cabecera y menú móvil). Las capturas están separadas por agente bajo `capturas/` y su índice es `capturas/README.md`.
 
+### 6.7. Instrucciones generales (aplican a todos los agentes)
+
+1. **Leer antes de actuar:** ante cualquier tarea, leer este `AGENTS.md`, el cambio OpenSpec afectado (`proposal.md`, delta specs, `design.md`, `tasks.md`) y las skills de tu rol. No trabajar de memoria ni inventar requisitos.
+2. **Trabajar dentro del alcance:** respetar los permisos de tu definición en `.opencode/agents/` (archivos editables y herramientas permitidas). Lo que está fuera de tu área se deriva al orquestador.
+3. **OpenSpec primero:** ningún cambio de funcionalidad se implementa sin su cambio OpenSpec; las tareas se marcan solo tras verificarse, y al cerrar se valida (`openspec validate`) y se archiva (`openspec archive`).
+4. **Sin secretos:** nunca escribir contraseñas, hashes completos ni tokens en logs, capturas ni documentación. Las evidencias se truncan/redactan.
+5. **Evidencia verificable:** cada afirmación debe poder señalarse con `archivo:línea`, un comando ejecutado o una captura. Distinguir siempre entre *ejecutado*, *evidenciado en logs* y *pendiente*; jamás inventar resultados.
+6. **Ramas por funcionalidad:** cada cambio OpenSpec se desarrolla en su rama (`feature/<cambio>`) y se integra en `multispec`/`main` solo tras la verificación de testing.
+7. **Convenciones del proyecto (§4 y §5):** códigos HTTP consistentes, cache busting `?v=N` al tocar JS/CSS, identidad de citas siempre desde la sesión y comprobación responsive antes de cerrar.
+8. **Documentar lo tocado:** si un cambio obliga a actualizar `AGENTS.md`, skills, capturas o el índice de evidencias, hacerlo en el mismo flujo y dejar constancia al orquestador.
+
+### 6.8. Utilidad de AGENTS.md y demostración de uso por agente
+
+**Utilidad.** Este archivo convierte el conocimiento disperso del proyecto (arquitectura, convenciones, seguridad, roles y flujo OpenSpec) en un contrato operativo único. Así, una sesión nueva —o un subagente sin historial— puede situarse en minutos, aplicar las mismas reglas que el resto del equipo y producir trabajo coherente; y un revisor humano puede auditar decisiones sin perseguir conversaciones. Sin él, cada agente tendería a reinventar convenciones (tokens falsos, rutas distintas, caché obsoleta), que es exactamente lo que las secciones §4–§6 prohíben.
+
+**Demostración.** Cada agente aplica activamente las secciones que le competen antes y durante su trabajo:
+
+| Agente | Cómo usa AGENTS.md | Ejemplo real | Evidencia |
+|---|---|---|---|
+| Orquestador | §6–§6.7: reparte por rol y exige verificación antes de cerrar | Flujos A y B coordinados tras leer OpenSpec y este documento | `capturas/orquestador/01-*.png`, `02-*.png` |
+| Arquitectura | §2, §3 y §7: contrasta Render/SQL y estructura con lo aquí declarado | Validación de `render.yaml` e `init_db` contra §2 | `capturas/arquitectura/01-*.png` |
+| Backend | §4 (HTTP) y §5 (seguridad): scrypt, `req.usuario`, 403 | Revisión de `server.js` contra las reglas de §5 | `capturas/backend/01-*.png` |
+| Frontend | §4 (cache busting) y §5 (responsive/accesibilidad) | `?v=7` en los 5 HTML; menú con `aria-expanded` | `capturas/frontend/` |
+| Testing | §6.7 (evidencia verificable, sin secretos) | Suite E2E y greps sin `demo-token`/`JWT_SECRET` | `capturas/testing/` |
+
+La aplicación práctica de §6.7 por los cuatro especialistas (regla leída → comprobación → evidencia `archivo:línea`) se registró en `capturas/orquestador/03-uso-agents-md.png`.
+
 ---
 
 ## 7. Integración con OpenSpec
 
 El desarrollo de nuevas funcionalidades sigue estrictamente el flujo de trabajo OpenSpec:
 1. **Exploración:** Análisis de la necesidad o carencia actual en la aplicación.
-2. **Propuesta (`proposal.md`):** Definición del "Por qué" y "Qué cambia" (ej. `seguridad-auth-citas`).
-3. **Diseño (`design.md`) y Tareas (`tasks.md`):** Planificación detallada de los cambios técnicos y lista de verificación paso a paso.
-4. **Implementación:** Ejecución coordinada por el orquestador y los agentes especializados en su rama correspondiente.
-5. **Verificación y Archivo:** Pruebas de extremo a extremo, validación con herramientas MCP/plugins y traslado del cambio al archivo histórico de OpenSpec.
+2. **Propuesta (`proposal.md`):** Definición del "Por qué" y "Qué cambia" (ej. `seguridad-auth-citas`, ya archivado).
+3. **Diseño (`design.md`), specs y Tareas (`tasks.md`):** Planificación detallada y lista de verificación paso a paso.
+4. **Implementación:** Ejecución coordinada por el orquestador y los agentes especializados en la rama de cada funcionalidad.
+5. **Verificación y Archivo:** Pruebas de extremo a extremo, `openspec validate`, evidencias en `capturas/` y archivo del cambio (`openspec archive`), que fusiona sus delta specs en `openspec/specs/` (ver `OPENSPEC.md`).
