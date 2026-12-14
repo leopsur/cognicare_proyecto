@@ -1,0 +1,20 @@
+schema: spec-driven
+
+context: |
+  Diseños y tareas deben cubrir arquitectura web, backend Node/Express, PostgreSQL y frontend estático.
+  Escribir todos los artefactos en español.
+
+rules:
+  proposal:
+    - Mantener propuestas claras y orientadas a valor educativo y de seguridad
+    - Explicar siempre qué queda fuera del alcance
+  tasks:
+    - Dividir las tareas en pasos atómicos y verificables
+
+operations:
+  apply:
+    guidance:
+      - Mantener los resúmenes de verificación concisos
+  archive:
+    guidance:
+      - Resumir el resultado del cambio antes de finalizar
