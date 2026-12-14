@@ -45,6 +45,6 @@ Si el `POST` funciona por curl pero no en el navegador, el problema es del front
 
 ## 4. Comprobación final en el navegador
 
-Los HTML cargan `app.js?v=7` y `style.css?v=7` (actualiza estos números cuando cambies la versión). Si editaste `app.js`, sube el número de versión en los cinco HTML; si no, el navegador ejecutará el JavaScript antiguo y parecerá que el arreglo no funcionó. Verifica con Ctrl+Shift+R o en incógnito.
+Los HTML cargan `app.js?v=7` y `style.css?v=8` (actualiza estos números cuando cambies la versión). Si editaste `app.js`, sube el número de versión en los cinco HTML; si no, el navegador ejecutará el JavaScript antiguo y parecerá que el arreglo no funcionó. Verifica con Ctrl+Shift+R o en incógnito.
 
 Tras registrarse, la app redirige a `login.html`; tras iniciar sesión, a `citas.html`.

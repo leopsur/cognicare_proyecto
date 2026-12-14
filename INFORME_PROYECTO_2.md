@@ -57,7 +57,7 @@ Este documento detalla cómo cada punto de la rúbrica de la Tarea 2 ha sido imp
 - **Implementaciones realizadas:**
   - **Nueva Funcionalidad (Autenticación Segura y Sesiones):** Sustitución del almacenamiento en texto plano por hash seguro (`crypto.scrypt`), emisión de tokens opacos aleatorios con caducidad de 2 horas en un `Map` del servidor, y creación del endpoint `POST /api/logout`.
   - **Mejora Significativa (Aislamiento de Citas por Usuario):** Modificación de `POST /api/citas` y de las rutas de historial para vincular estrictamente cada cita a la identidad de sesión autenticada (`req.usuario`), respondiendo con código HTTP `403 Forbidden` ante cualquier intento de acceso o creación cruzada.
-  - **Mejora Responsive (Cabecera móvil):** Barra superior apilada y legible, menú hamburguesa funcional con `aria-expanded` y ajustes de `.main-bar`/`.nav-actions` a 390 px, 768 px y escritorio, con cache busting `?v=7` en los cinco HTML.
+  - **Mejora Responsive (Cabecera móvil):** Barra superior apilada y legible, menú hamburguesa funcional con `aria-expanded` y ajustes de `.main-bar`/`.nav-actions` a 390 px, 768 px y escritorio, con cache busting (`style.css?v=8`, `app.js?v=7`) en los cinco HTML.
 
 ---
 

@@ -1,11 +1,14 @@
 import { Plugin } from "@opencode/plugin"
-import { execFileSync } from "node:child_process"
+import { readFile } from "node:fs/promises"
+import { join } from "node:path"
 
 /**
  * Plugin 1 — CogniCare Doctor
- * Anade una herramienta que revisa el estado real de los 3 contenedores y
- * comprueba que la API responda. Sirve para diagnosticar incidencias como
- * "no registra" o "no carga la web" sin salir del asistente.
+ * Revisa el estado real del stack sin depender de docker-compose (retirado
+ * del proyecto): comprueba que render.yaml declara los tres servicios y que
+ * la API responde en local (localhost:3000) y en producción (Render).
+ * Sirve para diagnosticar "no registra" o "no carga la web" sin salir del
+ * asistente.
  */
 export default Plugin.define({
   id: "cognicare.doctor",
@@ -14,34 +17,38 @@ export default Plugin.define({
       editor.add({
         name: "cognicare_estado_stack",
         description:
-          "Comprueba el estado de db/backend/frontend con docker compose ps y verifica que GET /api/especialidades responda. Usalo cuando la web no cargue o el registro falle.",
+          "Comprueba que render.yaml declara BD, backend y frontend, y verifica que GET /api/especialidades responda en local (localhost:3000) y en produccion (Render). Usalo cuando la web no cargue o el registro falle.",
         input: { type: "object", properties: {}, additionalProperties: false },
         options: { codemode: true },
         execute: async () => {
           const directorio = ctx.location.directory
-          let contenedores
+          let render
           try {
-            contenedores = execFileSync(
-              "docker",
-              ["compose", "ps", "--format", "table {{.Service}}\t{{.Status}}"],
-              { cwd: directorio, encoding: "utf8", timeout: 15000 },
-            )
+            const texto = await readFile(join(directorio, "render.yaml"), "utf8")
+            const servicios = ["cognicare-leopsur-db", "cognicare-leopsur-backend", "cognicare-leopsur-frontend"]
+              .map((n) => `${n}: ${texto.includes(n) ? "declarado" : "NO declarado"}`)
+            render = servicios.join("\n")
           } catch (error) {
-            contenedores = "No se pudo ejecutar docker compose ps: " + error.message
+            render = "No se pudo leer render.yaml: " + error.message
           }
 
-          let api
-          try {
-            const respuesta = await fetch("http://localhost:3000/api/especialidades", {
-              signal: AbortSignal.timeout(8000),
-            })
-            const cuerpo = await respuesta.text()
-            api = `HTTP ${respuesta.status} — ${cuerpo.slice(0, 160)}`
-          } catch (error) {
-            api = "Sin respuesta: " + error.message
+          async function comprobar(label, url) {
+            try {
+              const respuesta = await fetch(url, { signal: AbortSignal.timeout(15000) })
+              const cuerpo = await respuesta.text()
+              return `${label}: HTTP ${respuesta.status} — ${cuerpo.slice(0, 120)}`
+            } catch (error) {
+              return `${label}: Sin respuesta (${error.message})`
+            }
           }
 
-          return { content: `CONTENEDORES\n${contenedores}\n\nAPI\n${api}` }
+          const apiLocal = await comprobar("API local", "http://localhost:3000/api/especialidades")
+          const apiProd = await comprobar(
+            "API produccion (Render)",
+            "https://cognicare-leopsur-backend.onrender.com/api/especialidades",
+          )
+
+          return { content: `RENDER (render.yaml)\n${render}\n\nAPI\n${apiLocal}\n${apiProd}` }
         },
       })
     })

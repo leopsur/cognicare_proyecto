@@ -37,7 +37,7 @@ Esperado: JSON con las especialidades y médicos de la semilla de `base_datos_co
 
 ## 4. Frontend
 
-Sirve `frontend/` en local (por ejemplo `python3 -m http.server 8080 -d frontend`). Los HTML cargan `style.css?v=7` y `app.js?v=7`: si editas JS/CSS, sube el número en **los cinco HTML** o el navegador servirá la versión antigua. Confirma con Ctrl+Shift+R o en modo incógnito.
+Sirve `frontend/` en local (por ejemplo `python3 -m http.server 8080 -d frontend`). Los HTML cargan `style.css?v=8` y `app.js?v=7`: si editas JS/CSS, sube el número en **los cinco HTML** o el navegador servirá la versión antigua. Confirma con Ctrl+Shift+R o en modo incógnito.
 
 ## 5. Errores típicos
 

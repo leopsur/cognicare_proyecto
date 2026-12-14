@@ -130,7 +130,7 @@ Se demuestran dos procesos completos: **Flujo A** (`seguridad-auth-citas`: scryp
 | Orquestador | §6–§6.7: reparte por rol y exige verificación antes de cerrar | Flujos A y B coordinados tras leer OpenSpec y este documento | `capturas/orquestador/01-*.png`, `02-*.png` |
 | Arquitectura | §2, §3 y §7: contrasta Render/SQL y estructura con lo aquí declarado | Validación de `render.yaml` e `init_db` contra §2 | `capturas/arquitectura/01-*.png` |
 | Backend | §4 (HTTP) y §5 (seguridad): scrypt, `req.usuario`, 403 | Revisión de `server.js` contra las reglas de §5 | `capturas/backend/01-*.png` |
-| Frontend | §4 (cache busting) y §5 (responsive/accesibilidad) | `?v=7` en los 5 HTML; menú con `aria-expanded` | `capturas/frontend/` |
+| Frontend | §4 (cache busting) y §5 (responsive/accesibilidad) | `style.css?v=8` y `app.js?v=7` en los 5 HTML; menú con `aria-expanded` | `capturas/frontend/` |
 | Testing | §6.7 (evidencia verificable, sin secretos) | Suite E2E y greps sin `demo-token`/`JWT_SECRET` | `capturas/testing/` |
 
 La aplicación práctica de §6.7 por los cuatro especialistas (regla leída → comprobación → evidencia `archivo:línea`) se registró en `capturas/orquestador/03-uso-agents-md.png`.

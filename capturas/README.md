@@ -26,5 +26,5 @@ Las capturas están separadas por agente. Las imágenes de terminal muestran la 
 
 ## testing/
 
-- `01-verificacion-estado-api.png` — API local 200, `/mis-citas` sin token 401, greps sin `demo-token`/`JWT_SECRET` y versiones de caché v7.
+- `01-verificacion-estado-api.png` — API local 200, `/mis-citas` sin token 401, greps sin `demo-token`/`JWT_SECRET` y versiones de caché (la captura es de v7/v7; las actuales son `style.css?v=8` y `app.js?v=7`).
 - `02-responsive-y-cache.png` — Playwright: overflow 0 px a 390/768 px, estado del menú y toggle oculto en escritorio.

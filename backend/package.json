@@ -1,7 +1,7 @@
 {
-  "name": "cognicare-backend-ejemplo",
+  "name": "cognicare-backend",
   "version": "1.0.0",
-  "description": "Backend ejemplo para CogniCare AI - Sistema de citas médicas",
+  "description": "Backend API para CogniCare AI - Sistema de citas médicas",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
