@@ -12,9 +12,9 @@ El backend actual guarda contraseñas en texto plano en `contrasena_hash` y acep
 - **BREAKING** Crear y consultar citas usando la identidad de la sesión; el `id_usuario` del cuerpo y el `:id` de la URL dejan de ser la fuente de identidad.
 - Añadir `POST /api/logout` para invalidar el token del servidor; el frontend dejará de inventar `demo-token`.
 - Mantener `GET /api/usuarios/:id/citas` devolviendo `403` si el `:id` no coincide con la sesión, y añadir `GET /api/mis-citas` como alias sin parámetro.
-- Restringir CORS a `http://localhost` y `http://127.0.0.1`.
-- Quitar `JWT_SECRET` de `docker-compose.yml` y `.env.example` (no se usa con sesiones en memoria) y sacar la contraseña de la BD a variables de entorno.
-- Reiniciar la base de datos con `docker compose down -v` antes de desplegar: las contraseñas existentes son texto plano y no se pueden convertir a hash sin la contraseña original.
+- Restringir CORS con `CORS_ORIGIN` a los orígenes autorizados (frontend de Render en producción y localhost en desarrollo).
+- Quitar `JWT_SECRET` de `render.yaml` y de la configuración de entorno (no se usa con sesiones en memoria) y sacar la conexión a la BD a variables de entorno.
+- En una BD existente, las contraseñas nuevas se guardan hasheadas y las antiguas en texto plano se migran al primer login correcto; como alternativa, se puede reiniciar la BD antes de desplegar.
 
 ## Capabilities
 
@@ -30,7 +30,7 @@ El backend actual guarda contraseñas en texto plano en `contrasena_hash` y acep
 ## Impact
 
 - `backend/server.js`: hash, sesiones, middleware, rutas de citas e historial, logout y CORS.
-- `backend/.env.example` y `docker-compose.yml`: secretos y configuración muerta.
+- `backend/.env.example` y `render.yaml`: secretos, `DATABASE_URL` y CORS.
 - `frontend/app.js`: usar el token devuelto por el servidor y llamar a `/api/logout`.
 - `base_datos_cognicare.sql`: sin cambios; el valor de `contrasena_hash` pasa a contener el formato `scrypt$...`.
 - Documentación operativa (`AGENTS.md`, `HERRAMIENTAS_IA.md`, informe de la tarea).

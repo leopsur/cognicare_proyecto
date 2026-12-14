@@ -1,6 +1,0 @@
-[VERIFICACIÓN]
-- Base de datos conectada y accesible.
-- API REST respondiendo correctamente en /api/especialidades y /api/medicos.
-- Autenticación y aislamiento de citas validados por usuario.
-- Despliegue en Render configurado con render.yaml y init_db.js.
-[ESTADO] Stack verificado de extremo a extremo.

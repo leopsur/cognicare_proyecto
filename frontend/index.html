@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CogniCare AI — Sistema de Citas Médicas con Inteligencia Artificial</title>
-  <link rel="stylesheet" href="style.css?v=6" />
+  <link rel="stylesheet" href="style.css?v=7" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 </head>
 <body>
@@ -32,7 +32,7 @@
           </a>
         </div>
 
-        <nav class="nav-menu">
+        <nav class="nav-menu" id="menu-principal">
           <a href="index.html">Inicio</a>
           <a href="#servicios">Servicios</a>
           <a href="#nosotros">Empresa</a>
@@ -44,7 +44,7 @@
           <a href="login.html" class="btn-nav"><i class="fa-solid fa-right-to-bracket"></i> Iniciar sesión</a>
         </div>
 
-        <button class="mobile-toggle" id="mobile-toggle">
+        <button class="mobile-toggle" id="mobile-toggle" type="button" aria-label="Abrir menú" aria-controls="menu-principal" aria-expanded="false">
           <i class="fa-solid fa-bars"></i>
         </button>
       </div>
@@ -313,6 +313,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=5"></script>
+  <script src="app.js?v=7"></script>
 </body>
 </html>

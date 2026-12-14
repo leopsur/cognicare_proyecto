@@ -4,7 +4,7 @@
  * Requiere autenticación para generar citas.
  */
 
-// En local usa el backend de Docker; en producción apunta al backend de Render.
+// En local usa el backend en localhost:3000; en producción apunta al backend de Render.
 // Si cambias el nombre del servicio en Render, actualiza esta URL.
 const API_BASE = window.COGNICARE_API_BASE || (
   ['localhost', '127.0.0.1', ''].includes(window.location.hostname)
@@ -109,12 +109,38 @@ function updateUI() {
   if (userName && currentUser) userName.textContent = currentUser.nombre_completo || currentUser.nombre || 'Paciente';
 
   if (btnLogout) {
-    btnLogout.onclick = (e) => {
+    btnLogout.onclick = async (e) => {
       e.preventDefault();
+      try {
+        if (token) await api('/logout', { method: 'POST' });
+      } catch (err) {
+        // La sesión local se limpia igualmente aunque el servidor no responda.
+      }
       clearAuth();
       window.location.href = 'index.html';
     };
   }
+}
+
+/* -------- Menú móvil -------- */
+function initMobileMenu() {
+  const toggle = document.getElementById('mobile-toggle');
+  const menu = document.querySelector('.nav-menu');
+  if (!toggle || !menu) return;
+
+  toggle.addEventListener('click', () => {
+    const abierto = menu.classList.toggle('active');
+    toggle.setAttribute('aria-expanded', String(abierto));
+    toggle.setAttribute('aria-label', abierto ? 'Cerrar menú' : 'Abrir menú');
+  });
+
+  menu.querySelectorAll('a').forEach((enlace) => {
+    enlace.addEventListener('click', () => {
+      menu.classList.remove('active');
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', 'Abrir menú');
+    });
+  });
 }
 
 window.addEventListener('scroll', () => {
@@ -166,15 +192,12 @@ function initRegistro() {
 
     const payload = { nombre_completo, correo, telefono, fecha_nacimiento, contrasena };
 
-    console.log('[Registro] Enviando datos:', payload);
-
     const btn = form.querySelector('button[type="submit"]');
     const textoOriginal = btn ? btn.textContent : '';
     if (btn) { btn.disabled = true; btn.textContent = 'Procesando...'; }
 
     try {
-      const data = await api('/registro', { method: 'POST', body: JSON.stringify(payload) });
-      console.log('[Registro] Respuesta del servidor:', data);
+      await api('/registro', { method: 'POST', body: JSON.stringify(payload) });
       alert.className = 'alert alert-success';
       alert.textContent = 'Registro exitoso. Redirigiendo al inicio de sesión...';
       alert.style.display = 'block';
@@ -216,7 +239,10 @@ function initLogin() {
         method: 'POST',
         body: JSON.stringify({ correo, contrasena }),
       });
-      setAuth(data.usuario, data.token || 'demo-token');
+      if (!data.token) {
+        throw new Error('El servidor no devolvió un token de sesión');
+      }
+      setAuth(data.usuario, data.token);
       window.location.href = 'citas.html';
     } catch (err) {
       alert.className = 'alert alert-error';
@@ -279,7 +305,6 @@ function initCitas() {
     }
 
     const payload = {
-      id_usuario: currentUser.id_usuario,
       id_medico: medicoSeleccionado.id,
       fecha_cita: fechaSeleccionada,
       hora_cita: horarioSeleccionado,
@@ -405,7 +430,7 @@ async function cargarHorarios(fecha, idMedico) {
     let ocupadas = [];
     if (currentUser) {
       try {
-        const citas = await api(`/usuarios/${currentUser.id_usuario}/citas`);
+        const citas = await api('/mis-citas');
         ocupadas = citas
           .filter(c => c.id_medico === idMedico && c.fecha_cita === fecha)
           .map(c => c.hora_cita);
@@ -445,8 +470,8 @@ async function cargarHistorial() {
   const cont = document.getElementById('historial-body');
   if (!cont) return;
   try {
-    const datos = await api(`/usuarios/${currentUser.id_usuario}/citas`);
-    
+    const datos = await api('/mis-citas');
+
     const total = datos.length;
     const confirmadas = datos.filter(c => c.estado === 'confirmada').length;
     const pendientes = datos.filter(c => c.estado === 'pendiente').length;
@@ -490,6 +515,7 @@ function initCitaConfirmada() {
 /* -------- Inicialización -------- */
 document.addEventListener('DOMContentLoaded', () => {
   updateUI();
+  initMobileMenu();
 
   if (document.getElementById('form-registro')) initRegistro();
   if (document.getElementById('form-login')) initLogin();

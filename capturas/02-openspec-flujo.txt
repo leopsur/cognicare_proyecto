@@ -1,6 +1,0 @@
-[OPENSPEC] Cambio activo: seguridad-auth-citas
-- proposal.md: Definición de por qué y qué cambia (contraseñas scrypt, sesiones opacos, aislamiento de citas).
-- design.md: Decisiones de arquitectura y mitigación de riesgos.
-- tasks.md: Lista de verificación paso a paso completada.
-- specs/: Especificaciones de autenticación y citas validadas.
-[ESTADO] Ciclo de especificación cumplido e integrado en rama de trabajo.

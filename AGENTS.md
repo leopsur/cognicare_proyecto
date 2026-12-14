@@ -65,32 +65,44 @@ cognicare_proyecto/
 
 ## 6. Sistema Multiagente (Roles, Skills y Funcionamiento)
 
-El sistema multiagente de CogniCare AI está compuesto por **un Agente Orquestador** y **cuatro Agentes Especializados**, coordinados mediante OpenSpec:
+El sistema multiagente de CogniCare AI está compuesto por **un Agente Orquestador** y **cuatro Agentes Especializados**, coordinados mediante OpenSpec. Las definiciones ejecutables de OpenCode están en `.opencode/agents/` (`orquestador.md`, `arquitectura.md`, `backend.md`, `frontend.md`, `testing.md`), con permisos por alcance: el orquestador no edita ni ejecuta shell, solo delega; cada especialista solo puede editar su área.
 
 ### 6.1. Orquestador (Agente Coordinador)
 - **Responsabilidades:** Analiza las peticiones del usuario, desglosa los requisitos, asigna tareas a los agentes especializados, coordina la ejecución en orden lógico y supervisa la validación final antes de fusionar los cambios.
-- **Skills utilizadas:** `opencode` (orquestación general), `cognicare-verificacion` (comprobación global del stack).
+- **Skills utilizadas:** `opencode` (subagentes y sesiones), `openspec` (convertir propuesta/diseño/tareas en trabajo asignable).
 - **Instrucciones específicas:** Nunca implementa código directamente sin antes planificar con OpenSpec y delegar en el agente correspondiente. Consolida los resultados y actualiza la documentación.
 
 ### 6.2. Agente de Arquitectura
 - **Responsabilidades:** Define la estructura del sistema, diseña el esquema de base de datos, revisa las restricciones técnicas y asegura la consistencia entre el backend, la BD y el despliegue en Render.
-- **Skills utilizadas:** `cognicare-verificacion`.
-- **Instrucciones específicas:** Valida esquemas SQL y ficheros de configuración (`render.yaml`, `opencode.json`) antes de cualquier despliegue.
+- **Skills utilizadas:** `cognicare-arquitectura` (esquema, Render y límites del tier gratuito), `openspec` (coherencia propuesta/diseño/tareas), `cognicare-verificacion`.
+- **Instrucciones específicas:** Valida esquemas SQL y ficheros de configuración (`render.yaml`, `opencode.json`) antes de cualquier despliegue; solo edita `render.yaml`, SQL, `openspec/**` y esta documentación.
 
 ### 6.3. Agente de Desarrollo Backend
 - **Responsabilidades:** Implementa los endpoints REST en Express, la conexión a PostgreSQL, el sistema de autenticación segura (hash scrypt, sesiones en memoria) y la lógica de negocio de citas.
 - **Skills utilizadas:** `cognicare-registro-login`, MCP `cognicare-db`.
-- **Instrucciones específicas:** Garantiza la validación estricta de campos obligatorios y el aislamiento por usuario autenticado en todas las rutas protegidas.
+- **Instrucciones específicas:** Garantiza la validación estricta de campos obligatorios y el aislamiento por usuario autenticado en todas las rutas protegidas. No escribas contraseñas ni tokens en logs y no añadas dependencias si `crypto` nativo basta.
 
 ### 6.4. Agente de Desarrollo Frontend
 - **Responsabilidades:** Diseña y desarrolla las interfaces web (HTML, CSS y JavaScript), la gestión de formularios de registro, login y el flujo interactivo de agendamiento de citas con validación de horarios.
-- **Skills utilizadas:** MCP `cognicare-files`.
-- **Instrucciones específicas:** Mantiene la interfaz moderna, limpia y responsive, gestionando correctamente el token en `localStorage` y actualizando la versión de caché (`?v=`) en los HTML.
+- **Skills utilizadas:** `cognicare-frontend` (responsive, sesión, logout y cache busting), `cognicare-registro-login`, MCP `cognicare-files`.
+- **Instrucciones específicas:** Mantiene la interfaz moderna, limpia y responsive, gestionando correctamente el token en `localStorage` y actualizando la versión de caché (`?v=`) en los HTML. Comprueba 390 px, 768 px y escritorio.
 
 ### 6.5. Agente de Testing y Seguridad
 - **Responsabilidades:** Verifica el funcionamiento de extremo a extremo mediante pruebas manuales y scripts con `curl`, comprueba la seguridad de los endpoints y valida el cumplimiento de las especificaciones OpenSpec.
-- **Skills utilizadas:** `cognicare-verificacion`, plugin `cognicare.doctor`, plugin `cognicare.api-guard`.
-- **Instrucciones específicas:** Realiza comprobaciones de estado de contenedores/API, verifica códigos de error ante accesos no autorizados y valida el correcto aislamiento de citas entre usuarios.
+- **Skills utilizadas:** `cognicare-testing` (E2E y seguridad), `cognicare-verificacion`, plugin `cognicare.doctor`, plugin `cognicare.api-guard`.
+- **Instrucciones específicas:** Realiza comprobaciones de estado de la API en local o Render, verifica códigos de error ante accesos no autorizados y valida el correcto aislamiento de citas entre usuarios. No modifica código de producción: informa al Orquestador.
+
+### 6.6. Definiciones ejecutables y flujos demostrados
+
+| Agente | Definición | Skills principales | Evidencia |
+|---|---|---|---|
+| Orquestador | `.opencode/agents/orquestador.md` | `opencode`, `openspec` | `capturas/orquestador/` |
+| Arquitectura | `.opencode/agents/arquitectura.md` | `cognicare-arquitectura`, `openspec` | `capturas/arquitectura/` |
+| Backend | `.opencode/agents/backend.md` | `cognicare-registro-login`, MCP `cognicare-db` | `capturas/backend/` |
+| Frontend | `.opencode/agents/frontend.md` | `cognicare-frontend`, `cognicare-registro-login` | `capturas/frontend/` |
+| Testing | `.opencode/agents/testing.md` | `cognicare-testing`, `cognicare-verificacion` | `capturas/testing/` |
+
+Se demuestran dos procesos completos: **Flujo A** (`seguridad-auth-citas`: scrypt, sesiones, logout y aislamiento de citas) y **Flujo B** (`mejora-responsive-movil`: cabecera y menú móvil). Las capturas están separadas por agente bajo `capturas/` y su índice es `capturas/README.md`.
 
 ---
 

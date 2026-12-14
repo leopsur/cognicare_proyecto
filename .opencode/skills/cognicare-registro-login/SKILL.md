@@ -5,7 +5,7 @@ description: Diagnosticar y corregir fallos de registro e inicio de sesión en C
 
 # Registro y login CogniCare
 
-La fuente de verdad es `backend_ejemplo/server.js`; el frontend es `frontend/app.js`, `registro.html` y `login.html`.
+La fuente de verdad es `backend/server.js`; el frontend es `frontend/app.js`, `registro.html` y `login.html`.
 
 ## 1. Campos reales del registro
 
@@ -35,16 +35,16 @@ Si el `POST` funciona por curl pero no en el navegador, el problema es del front
 
 ## 3. Login y token
 
-`POST /api/login` devuelve `{ mensaje, usuario }` **sin token**. El frontend genera `demo-token` y lo guarda en `localStorage` (`app.js`, función `initLogin`). Claves usadas:
+`POST /api/login` devuelve `{ mensaje, token, usuario }`. El frontend guarda el token opaco real en `localStorage` (`app.js`, función `initLogin`); **nunca** debe inventar un `demo-token`. Claves usadas:
 
 - `cognicare_token`
 - `cognicare_user`
 - `cognicare_cita_confirmada`
 
-`requireAuth()` del backend acepta cualquier `Bearer` no vacío; no hay JWT real. La protección de `citas.html` es solo del cliente (`requireAuth()` en `app.js`).
+`requireAuth()` del backend valida el token contra el `Map` de sesiones del servidor y expone `req.usuario`; sin token válido devuelve `401`. La protección de `citas.html` en el cliente (`requireAuth()` en `app.js`) es solo la primera barrera: el aislamiento real lo hace el servidor con la identidad de la sesión.
 
 ## 4. Comprobación final en el navegador
 
-Los HTML cargan `app.js?v=5` y `style.css?v=6`. Si editaste `app.js`, sube el número de versión en los cinco HTML; si no, el navegador ejecutará el JavaScript antiguo y parecerá que el arreglo no funcionó. Verifica con Ctrl+Shift+R o en incógnito.
+Los HTML cargan `app.js?v=7` y `style.css?v=7` (actualiza estos números cuando cambies la versión). Si editaste `app.js`, sube el número de versión en los cinco HTML; si no, el navegador ejecutará el JavaScript antiguo y parecerá que el arreglo no funcionó. Verifica con Ctrl+Shift+R o en incógnito.
 
 Tras registrarse, la app redirige a `login.html`; tras iniciar sesión, a `citas.html`.
